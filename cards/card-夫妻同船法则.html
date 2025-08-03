@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>同船法则</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 50%, #ffa8a8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .card {
+            width: 440px;
+            height: 580px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 
+                0 32px 64px rgba(255, 107, 107, 0.25),
+                0 8px 32px rgba(255, 107, 107, 0.15);
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e8e, #ff6b6b);
+            background-size: 200% 100%;
+            animation: gradient 3s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 60px;
+        }
+        
+        .year {
+            font-size: 12px;
+            font-weight: 300;
+            color: #ff6b6b;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .logo {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1e293b;
+            letter-spacing: 1px;
+            opacity: 0.6;
+        }
+        
+        .core {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 24px;
+            line-height: 1.1;
+            position: relative;
+        }
+        
+        .title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+            border-radius: 1px;
+        }
+        
+        .essence {
+            font-size: 16px;
+            color: #64748b;
+            font-weight: 400;
+            line-height: 1.4;
+            margin-bottom: 40px;
+        }
+        
+        .insights {
+            text-align: left;
+        }
+        
+        .insight-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.5;
+        }
+        
+        .insight-bullet {
+            width: 6px;
+            height: 6px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border-radius: 50%;
+            margin-right: 12px;
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+        
+        .footer {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            right: 40px;
+            text-align: center;
+        }
+        
+        .resonance {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+        
+        .accent-shape {
+            position: absolute;
+            top: 120px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 142, 142, 0.1));
+            border-radius: 50%;
+            filter: blur(30px);
+        }
+        
+        .accent-shape-2 {
+            position: absolute;
+            bottom: 100px;
+            left: -30px;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, rgba(255, 107, 107, 0.08), rgba(255, 142, 142, 0.08));
+            border-radius: 50%;
+            filter: blur(40px);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="accent-shape"></div>
+        <div class="accent-shape-2"></div>
+        
+        <div class="header">
+            <div class="year">2025年8月3日</div>
+            <div class="logo">Marss</div>
+        </div>
+        
+        <div class="core">
+            <h1 class="title">夫妻同船法则</h1>
+            <p class="essence">"当我们互相开火，真正的麻烦在一旁看戏"</p>
+            
+            <div class="insights">
+                <div class="insight-item">
+                    <div class="insight-bullet"></div>
+                    <div>两人其实是同一条船上的人，真正的"敌人"是这个乱糟糟的家，而不是彼此。</div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-bullet"></div>
+                    <div>从"都是你的错"转向"我们怎么搞定这堆麻烦"</div>
+                </div>
+                <div class="insight-item">
+                    <div class="insight-bullet"></div>
+                    <div>把对方从敌人席拉到队友席</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p class="resonance">⚠️你在攻击队友<br>真正的敌人是生活这堆烂摊子</p>
+        </div>
+    </div>
+</body>
+</html>

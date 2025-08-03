@@ -36,7 +36,7 @@ class PDFSplitter:
             List[str]: 生成的文件路径列表
         """
         # 创建输出目录
-        self.output_dir.mkdir(exist_ok=True)
+        self.output_dir.mkdir(parents=True, exist_ok=True)
         
         # 读取原PDF
         with open(self.pdf_path, 'rb') as input_file:
@@ -64,19 +64,32 @@ class PDFSplitter:
                 pdf_writer = PyPDF2.PdfWriter()
                 
                 # 添加指定范围的页面（转换为0基索引）
+                pages_added = 0
                 for page_num in range(start_page - 1, end_page):
-                    pdf_writer.add_page(pdf_reader.pages[page_num])
+                    try:
+                        pdf_writer.add_page(pdf_reader.pages[page_num])
+                        pages_added += 1
+                    except Exception as e:
+                        print(f"⚠️  跳过损坏页面 {page_num + 1}: {str(e)}")
+                        continue
                 
-                # 生成输出文件名
-                output_filename = f"{chapter_name}_{start_page}-{end_page}页.pdf"
-                output_path = self.output_dir / output_filename
-                
-                # 写入文件
-                with open(output_path, 'wb') as output_file:
-                    pdf_writer.write(output_file)
-                
-                generated_files.append(str(output_path))
-                print(f"✅ 已生成: {output_filename} ({end_page - start_page + 1}页)")
+                # 只有成功添加页面时才保存文件
+                if pages_added > 0:
+                    # 生成输出文件名
+                    output_filename = f"{chapter_name}_{start_page}-{end_page}页.pdf"
+                    output_path = self.output_dir / output_filename
+                    
+                    try:
+                        # 写入文件
+                        with open(output_path, 'wb') as output_file:
+                            pdf_writer.write(output_file)
+                        
+                        generated_files.append(str(output_path))
+                        print(f"✅ 已生成: {output_filename} ({pages_added}页，跳过{end_page - start_page + 1 - pages_added}页损坏页面)")
+                    except Exception as e:
+                        print(f"❌ 写入文件失败: {output_filename} - {str(e)}")
+                else:
+                    print(f"❌ 章节 {chapter_name} 所有页面都损坏，跳过生成")
         
         return generated_files
 

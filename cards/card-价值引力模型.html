@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+  <html lang="zh">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>价值引力场模型</title>
+      <style>
+          @import
+  url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Serif+SC:wght@400;600&display=swap');
+
+          * {
+              margin: 0;
+              padding: 0;
+              box-sizing: border-box;
+          }
+
+          .card {
+              width: 440px;
+              height: 600px;
+              background: linear-gradient(135deg, #0f1419 0%, #1a2332 50%, #0f1419 100%);
+              position: relative;
+              overflow: hidden;
+              border-radius: 0;
+              box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+          }
+
+          .timestamp {
+              position: absolute;
+              top: 24px;
+              left: 24px;
+              font-family: 'Inter', sans-serif;
+              font-size: 11px;
+              font-weight: 300;
+              color: rgba(255,255,255,0.4);
+              letter-spacing: 0.5px;
+          }
+
+          .logo {
+              position: absolute;
+              top: 24px;
+              right: 24px;
+              font-family: 'Inter', sans-serif;
+              font-size: 11px;
+              font-weight: 600;
+              color: rgba(255,255,255,0.6);
+              letter-spacing: 1px;
+          }
+
+          .central-field {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              width: 360px;
+              text-align: center;
+          }
+
+          .title {
+              font-family: 'Noto Serif SC', serif;
+              font-size: 32px;
+              font-weight: 600;
+              color: #ffffff;
+              margin-bottom: 40px;
+              line-height: 1.2;
+              position: relative;
+          }
+
+          .title::after {
+              content: '';
+              position: absolute;
+              bottom: -12px;
+              left: 50%;
+              transform: translateX(-50%);
+              width: 60px;
+              height: 2px;
+              background: linear-gradient(90deg, #ff6b35, #f7931e);
+          }
+
+          .core-points {
+              list-style: none;
+              margin-top: 48px;
+          }
+
+          .core-points li {
+              font-family: 'Inter', sans-serif;
+              font-size: 14px;
+              font-weight: 400;
+              color: rgba(255,255,255,0.85);
+              line-height: 1.6;
+              margin-bottom: 28px;
+              padding-left: 20px;
+              position: relative;
+          }
+
+          .core-points li::before {
+              content: '';
+              position: absolute;
+              left: 0;
+              top: 8px;
+              width: 6px;
+              height: 6px;
+              border-radius: 50%;
+              background: linear-gradient(45deg, #ff6b35, #f7931e);
+              box-shadow: 0 0 12px rgba(255,107,53,0.4);
+          }
+
+          .gravity-field {
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              pointer-events: none;
+              opacity: 0.1;
+          }
+
+          .gravity-field::before {
+              content: '';
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              width: 300px;
+              height: 300px;
+              border: 1px solid #ff6b35;
+              border-radius: 50%;
+              animation: orbit 20s linear infinite;
+          }
+
+          .gravity-field::after {
+              content: '';
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              width: 180px;
+              height: 180px;
+              border: 1px solid #f7931e;
+              border-radius: 50%;
+              animation: orbit 15s linear infinite reverse;
+          }
+
+          .footer-essence {
+              position: absolute;
+              bottom: 24px;
+              left: 24px;
+              right: 24px;
+              text-align: center;
+              font-family: 'Inter', sans-serif;
+              font-size: 11px;
+              font-weight: 300;
+              color: rgba(255,255,255,0.4);
+              letter-spacing: 0.5px;
+          }
+
+          @keyframes orbit {
+              from { transform: translate(-50%, -50%) rotate(0deg); }
+              to { transform: translate(-50%, -50%) rotate(360deg); }
+          }
+
+          .solar-core {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              width: 8px;
+              height: 8px;
+              background: radial-gradient(circle, #ff6b35, #f7931e);
+              border-radius: 50%;
+              box-shadow: 0 0 20px rgba(255,107,53,0.6);
+              z-index: 1;
+          }
+      </style>
+  </head>
+  <body>
+      <div class="card">
+          <div class="timestamp">2025 年 8 月</div>
+          <div class="logo">MARSS</div>
+
+          <div class="gravity-field"></div>
+          <div class="solar-core"></div>
+
+          <div class="central-field">
+              <h1 class="title">价值引力场模型</h1>
+
+              <ul class="core-points">
+                  <li>钱是价值交换的自然结果，而非追逐的目标</li>
+                  <li>成为价值的太阳，自然吸引财富的行星轨道</li>
+                  <li>价值密度决定引力强度，稀缺性创造不可替代</li>
+              </ul>
+          </div>
+
+          <div class="footer-essence">
+              太阳不用"挣"光，它本身就是光
+          </div>
+      </div>
+  </body>
+  </html>
