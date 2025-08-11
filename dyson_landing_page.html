@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>戴森V15 Detect - 循证式清洁革命</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #0f1419 0%, #1a2332 50%, #2a3441 100%);
+            color: white;
+            padding: 80px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23ffffff" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .vs-container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 40px;
+            margin: 60px 0;
+            align-items: center;
+        }
+        
+        .vs-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .vs-item.old {
+            background: rgba(220,53,69,0.2);
+            border: 1px solid rgba(220,53,69,0.3);
+        }
+        
+        .vs-item.new {
+            background: rgba(40,167,69,0.2);
+            border: 1px solid rgba(40,167,69,0.3);
+        }
+        
+        .vs-divider {
+            font-size: 36px;
+            font-weight: 900;
+            color: #FFD700;
+        }
+        
+        .vs-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .vs-description {
+            font-size: 16px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .evidence-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 42px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            text-align: center;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .evidence-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #e9ecef;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .evidence-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1a73e8, #4285f4);
+        }
+        
+        .evidence-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .evidence-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+        
+        .evidence-description {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .laser-demo {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .laser-visualization {
+            position: relative;
+            max-width: 600px;
+            margin: 40px auto;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+        
+        .laser-beam {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00ff00, #00ff00, transparent);
+            animation: laserSweep 3s ease-in-out infinite;
+            box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+        }
+        
+        @keyframes laserSweep {
+            0%, 100% { transform: translateX(-100%); opacity: 0; }
+            50% { transform: translateX(0); opacity: 1; }
+        }
+        
+        .dust-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleReveal 3s ease-in-out infinite;
+        }
+        
+        .particle:nth-child(1) { top: 30%; left: 20%; animation-delay: 1s; }
+        .particle:nth-child(2) { top: 60%; left: 35%; animation-delay: 1.2s; }
+        .particle:nth-child(3) { top: 45%; left: 55%; animation-delay: 1.4s; }
+        .particle:nth-child(4) { top: 70%; left: 70%; animation-delay: 1.6s; }
+        .particle:nth-child(5) { top: 25%; left: 80%; animation-delay: 1.8s; }
+        
+        @keyframes particleReveal {
+            0%, 30% { opacity: 0; transform: scale(0); }
+            50%, 70% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0); }
+        }
+        
+        .emotional-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .emotion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .emotion-card {
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 40px 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .emotion-badge {
+            display: inline-block;
+            background: rgba(255,215,0,0.2);
+            color: #FFD700;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+        
+        .emotion-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .emotion-description {
+            font-size: 16px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-title {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+        
+        .cta-subtitle {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #1a1a1a;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+            margin-bottom: 20px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.4);
+        }
+        
+        .financing-info {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        
+        .social-proof {
+            background: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .proof-counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            border: 1px solid #dee2e6;
+        }
+        
+        .counter-number {
+            color: #28a745;
+            font-weight: 900;
+            font-size: 20px;
+        }
+        
+        .quote-section {
+            background: #1a1a1a;
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .quote-text {
+            font-size: 28px;
+            font-weight: 300;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.5;
+        }
+        
+        .quote-highlight {
+            color: #FFD700;
+            font-weight: 600;
+        }
+        
+        .quote-author {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+        
+        /* 飘浮动画 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title { font-size: 36px; }
+            .hero-subtitle { font-size: 20px; }
+            .vs-container { grid-template-columns: 1fr; gap: 20px; }
+            .vs-divider { display: none; }
+            .section-title { font-size: 32px; }
+            .evidence-grid { grid-template-columns: 1fr; }
+            .emotion-grid { grid-template-columns: 1fr; }
+            
+            /* 用户故事移动端适配 */
+            .user-story-grid {
+                grid-template-columns: 1fr !important;
+                gap: 30px !important;
+            }
+            .user-story-divider {
+                display: none !important;
+            }
+            .user-poster-container {
+                width: 320px !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">从此刻起，不用再为"到底干净了吗"而纠结<br>每一次清洁后，都能安心地看着孩子在地板上玩耍</h1>
+            <p class="hero-subtitle">戴森"循证式"清洁，告别"感觉式"清洁，用科技亲眼见证100%的洁净</p>
+            
+            <div class="vs-container">
+                <div class="vs-item old">
+                    <div class="vs-title">传统清洁方式</div>
+                    <div class="vs-description">扫完拖完，还是不放心<br>总觉得哪里没弄干净<br>孩子在地上玩，心里隐隐担忧</div>
+                </div>
+                
+                <div class="vs-divider">💝</div>
+                
+                <div class="vs-item new">
+                    <div class="vs-title">戴森循证式清洁</div>
+                    <div class="vs-description">亲眼看见每一粒灰尘被消灭<br>数字告诉你："放心吧，够干净了"<br>孩子笑声响起时，你也在微笑</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Life Transformation Section -->
+    <section class="evidence-section">
+        <div class="container">
+            <h2 class="section-title">想象一下，这样的生活有多美好：<br>眼见为实，才是安心的证明</h2>
+            <p class="section-subtitle">您购买的不是一个清洁工具，而是看见"洁净"的权力</p>
+            
+            <div class="evidence-grid">
+                <div class="evidence-card">
+                    <div class="evidence-icon">🌅</div>
+                    <h3 class="evidence-title">每个早晨的安心仪式</h3>
+                    <p class="evidence-description">阳光洒进客厅的那一刻，你按下开关，看着那束神奇的光芒照亮地板。那些看不见的灰尘瞬间显形 — 原来这里还藏着这么多！清理完毕，屏幕上显示"0颗粒物"，你终于可以放心地让孩子在这里爬行玩耍了。</p>
+                </div>
+                
+                <div class="evidence-card">
+                    <div class="evidence-icon">💤</div>
+                    <h3 class="evidence-title">夜晚的踏实睡眠</h3>
+                    <p class="evidence-description">关灯前看一眼手机屏幕：今天清除了13万个过敏原颗粒。这个数字让你安心 — 不是因为技术多先进，而是因为你知道，明天早上孩子醒来时不会因为过敏而打喷嚏。那种"我为这个家做了该做的事"的满足感，比任何安眠药都有效。</p>
+                </div>
+                
+                <div class="evidence-card">
+                    <div class="evidence-icon">👨‍👩‍👧‍👦</div>
+                    <h3 class="evidence-title">家人健康的守护者</h3>
+                    <p class="evidence-description">当朋友夸你家"空气都格外清新"时，你内心涌起的不是骄傲，而是一种深深的满足感 — 你用看得见的方式，守护了最珍贵的人。每一个99.9%，都是对家人健康的承诺兑现。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Magic Moment Section -->
+    <section class="laser-demo">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">就在这一刻，你的心终于放下了</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">那束绿色的光，不只是照亮了灰尘，更照亮了一个妈妈心中的不安</p>
+            
+            <div class="laser-visualization">
+                <div class="laser-beam"></div>
+                <div class="dust-particles">
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                </div>
+            </div>
+            
+            <p style="font-size: 18px; opacity: 0.9; margin-top: 30px;">
+                "天哪，原来这里藏着这么多看不见的灰尘！"<br>
+                <span style="color: #FFD700; font-weight: 600;">第一次使用时，每个人都会这样惊呼</span><br>
+                <span style="font-size: 16px; margin-top: 15px; display: block; opacity: 0.8;">然后，是一种前所未有的安心感 — 终于，我知道家里到底有多干净了</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Inner Peace Section -->
+    <section class="emotional-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">这种改变，从内心深处开始</h2>
+            
+            <div class="emotion-grid">
+                <div class="emotion-card">
+                    <div class="emotion-badge">内心的踏实</div>
+                    <h3 class="emotion-title">终于不用再"想当然"了</h3>
+                    <p class="emotion-description">以前总是心里嘀咕："这里真的干净吗？"现在屏幕上的数字给了你最直接的答案。那种"我知道我在做什么，我知道结果如何"的确定感，让你成为了家的真正守护者，而不再是一个焦虑的清洁工。</p>
+                </div>
+                
+                <div class="emotion-card">
+                    <div class="emotion-badge">妈妈的安心</div>
+                    <h3 class="emotion-title">看着孩子玩耍，心里不再悬着了</h3>
+                    <p class="emotion-description">孩子在地板上打滚、爬行、啃玩具...以前你总会下意识地担心，现在你只会微笑。因为你用自己的眼睛确认过：这里足够安全，足够干净，足够配得上你最珍贵的宝贝。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+        <div class="container">
+            <div class="proof-counter">
+                <span class="counter-number">158,492</span> 个妈妈，都找到了同一种安心
+            </div>
+            <p style="margin-top: 20px; color: #666; font-size: 16px;">
+                她们都说："终于可以放心了，不用再猜测家里到底干不干净"
+            </p>
+        </div>
+    </section>
+
+    <!-- User Story & UGC Section -->
+    <section class="quote-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white; margin-bottom: 40px;">听听她们的心声</h2>
+            
+            <!-- 用户故事 -->
+            <div class="user-story-grid" style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 40px; align-items: start; margin-bottom: 60px;">
+                <div>
+                    <blockquote class="quote-text" style="font-size: 20px; text-align: left;">
+                        "以前每次打扫完，我都会在心里问自己：'真的干净了吗？' 看着孩子在地上玩，总有一种说不出的担心。
+                        <span class="quote-highlight">第一次看到那束绿光照出那么多隐形灰尘时，我震惊了。更让我安心的是，清洁后屏幕显示的那个'0'。</span>
+                        现在每次大宝在客厅爬来爬去，我都会忍不住微笑 — 妈妈用眼睛确认过，这里足够安全。"
+                    </blockquote>
+                    <p class="quote-author" style="text-align: left; margin-top: 20px;">—— 李女士，32岁，两个孩子的妈妈</p>
+                </div>
+                
+                <div class="user-story-divider" style="width: 2px; background: linear-gradient(to bottom, transparent, rgba(255,215,0,0.5), transparent); height: 300px;"></div>
+                
+                <!-- 用户生成的认证海报 - 可看见的安心版 -->
+                <div class="user-poster-container" style="width: 320px; margin: 0 auto;">
+                    <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 20px; box-shadow: 0 20px 40px rgba(0,123,255,0.1); border: 2px solid #bfdbfe; position: relative; overflow: hidden;">
+                        
+                        <!-- 安心背景装饰 -->
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 100px; background: linear-gradient(135deg, rgba(96,165,250,0.08) 0%, rgba(59,130,246,0.05) 100%); border-radius: 20px 20px 0 0;"></div>
+                        
+                        <!-- 眼睛和心形图标 -->
+                        <div style="position: absolute; top: 15px; right: 20px; font-size: 20px; opacity: 0.4;">👁️</div>
+                        <div style="position: absolute; top: 15px; left: 20px; font-size: 18px; opacity: 0.3;">💙</div>
+                        
+                        <!-- 用户信息区 -->
+                        <div style="position: relative; z-index: 2; display: flex; align-items: center; padding: 18px 22px 12px;">
+                            <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(59,130,246,0.3); display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; font-weight: 700;">李</div>
+                            <div style="margin-left: 12px;">
+                                <div style="font-size: 15px; font-weight: 600; color: #1e40af; margin-bottom: 2px;">李女士</div>
+                                <div style="font-size: 12px; color: #3730a3; display: flex; align-items: center; gap: 4px;">
+                                    <span>👩‍👧‍👦 看见安心的妈妈</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 核心见证区 -->
+                        <div style="position: relative; z-index: 2; padding: 8px 22px 18px; text-align: center;">
+                            
+                            <!-- "看见"标题 -->
+                            <div style="background: rgba(255,255,255,0.9); border-radius: 12px; padding: 12px; margin-bottom: 16px; border: 1px solid rgba(147,197,253,0.4);">
+                                <div style="font-size: 15px; font-weight: 600; color: #1e40af; margin-bottom: 6px;">👁️ 今天，我看见了洁净</div>
+                                <div style="font-size: 11px; color: #3730a3;">不再猜测，眼见为实的安心</div>
+                            </div>
+                            
+                            <!-- 可视化数据展示 -->
+                            <div style="background: rgba(255,255,255,0.95); border-radius: 12px; padding: 16px; margin-bottom: 12px; border: 2px solid #93c5fd; position: relative;">
+                                <!-- 眼睛图标装饰 -->
+                                <div style="position: absolute; top: -6px; left: 50%; transform: translateX(-50%); background: #3b82f6; color: white; border-radius: 50%; width: 12px; height: 12px; display: flex; align-items: center; justify-content: center; font-size: 8px;">👁</div>
+                                
+                                <!-- 清除数据可视化 -->
+                                <div style="display: flex; justify-content: space-around; margin-bottom: 12px;">
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 20px; font-weight: 800; color: #dc2626;">1,340,000</div>
+                                        <div style="font-size: 9px; color: #6b7280;">今日清除微尘</div>
+                                    </div>
+                                    <div style="width: 1px; background: #e5e7eb;"></div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 20px; font-weight: 800; color: #059669;">0</div>
+                                        <div style="font-size: 9px; color: #6b7280;">剩余颗粒物</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 清洁进度条 -->
+                                <div style="background: #f3f4f6; border-radius: 6px; height: 8px; margin-bottom: 8px; overflow: hidden;">
+                                    <div style="background: linear-gradient(90deg, #dc2626, #059669); height: 100%; width: 100%; border-radius: 6px;"></div>
+                                </div>
+                                <div style="font-size: 10px; color: #374151; font-weight: 500;">完全洁净 ✓ 可安心让宝宝爬行</div>
+                            </div>
+                            
+                            <!-- 戴森洁净标准展示 -->
+                            <div style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-radius: 10px; padding: 10px; margin-bottom: 12px; border: 1px solid #93c5fd;">
+                                <div style="font-size: 10px; color: #1e40af; font-weight: 600; margin-bottom: 4px;">📊 戴森循证清洁标准</div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                    <span style="font-size: 9px; color: #3730a3;">HEPA过滤</span>
+                                    <span style="font-size: 9px; color: #059669; font-weight: 600;">99.9% ✓</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                    <span style="font-size: 9px; color: #3730a3;">过敏原清除</span>
+                                    <span style="font-size: 9px; color: #059669; font-weight: 600;">可视化 ✓</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="font-size: 9px; color: #3730a3;">安全认证</span>
+                                    <span style="font-size: 9px; color: #059669; font-weight: 600;">妈妈安心 ✓</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 分享感悟 -->
+                            <div style="background: rgba(239,246,255,0.8); border-radius: 10px; padding: 10px; border-left: 3px solid #3b82f6; text-align: left;">
+                                <div style="font-size: 12px; color: #1e40af; font-weight: 500; line-height: 1.3;">
+                                    "第一次看到绿光照出那么多灰尘时我惊呆了！现在每次看到'0颗粒物'，心里就特别踏实。朋友们，这种安心感真的值得拥有 🤗"
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 可见证明印章 -->
+                        <div style="position: absolute; bottom: 35px; right: 18px; width: 50px; height: 50px;">
+                            <div style="width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, #059669 0%, #047857 100%); border: 2px solid #fff; box-shadow: 0 3px 10px rgba(5,150,105,0.4); display: flex; align-items: center; justify-content: center; position: relative;">
+                                <div style="color: white; font-size: 7px; font-weight: 700; text-align: center; line-height: 1.0;">
+                                    眼见<br>
+                                    为实<br>
+                                    认证
+                                </div>
+                                <!-- 眼睛装饰 -->
+                                <div style="position: absolute; top: -2px; right: -2px; background: #3b82f6; color: white; border-radius: 50%; width: 10px; height: 10px; display: flex; align-items: center; justify-content: center; font-size: 6px;">👁</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 底部戴森品牌区域 -->
+                        <div style="background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%); color: white; padding: 10px 18px; border-radius: 0 0 18px 18px; position: relative;">
+                            <div style="display: flex; align-items: center; justify-content: space-between;">
+                                <div>
+                                    <div style="font-size: 10px; font-weight: 600; margin-bottom: 1px;">👁️ #看见洁净看见安心#</div>
+                                    <div style="font-size: 8px; opacity: 0.9; line-height: 1.2;">戴森循证清洁，重新定义洁净标准</div>
+                                </div>
+                                <div style="background: rgba(255,255,255,0.95); border-radius: 4px; padding: 3px 6px; font-size: 8px; font-weight: 800; color: #1e40af;">
+                                    Dyson
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 飘浮的装饰元素 -->
+                        <div style="position: absolute; bottom: 90px; left: 22px; font-size: 14px; opacity: 0.25; animation: float 3s ease-in-out infinite;">💧</div>
+                        <div style="position: absolute; top: 70px; right: 40px; font-size: 12px; opacity: 0.25; animation: float 3s ease-in-out infinite 1s;">🔍</div>
+                    </div>
+                    
+                    <!-- 海报说明 -->
+                    <p style="text-align: center; font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 15px; font-style: italic;">
+                        用数据和眼睛确认的安心，每个妈妈都想分享 👁️💙
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 传播效应说明 -->
+            <div style="text-align: center; padding: 40px; background: rgba(255,255,255,0.1); border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                <h3 style="color: #FFD700; font-size: 24px; font-weight: 700; margin-bottom: 15px;">这份安心，值得分享</h3>
+                <p style="font-size: 16px; opacity: 0.9; line-height: 1.6; max-width: 700px; margin: 0 auto;">
+                    当李女士展示她的家庭健康认证时，她想告诉朋友们的不是"我多厉害"，而是"你们也可以这样安心"。
+                    <span style="color: #FFD700; font-weight: 600;">每一次分享，都是一个妈妈对另一个妈妈的善意提醒。</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">你也想要这种"终于可以放心了"的感觉吗？</h2>
+            <p class="cta-subtitle">戴森："循证式"清洁开启者</p>
+            
+            <button class="cta-button">给家人这份安心</button>
+            <div class="financing-info">支持24期免息，日供仅需39元 | 30天无忧退换</div>
+        </div>
+    </section>
+
+    <script>
+        // 添加滚动动画效果
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 为所有卡片添加动画
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.evidence-card, .emotion-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+        });
+
+        // CTA按钮点击效果
+        document.querySelector('.cta-button').addEventListener('click', () => {
+            alert('感谢您的信任！我们理解每个妈妈对家人健康的关心，戴森V15将为您带来那份期待已久的安心感。');
+        });
+    </script>
+</body>
+</html>

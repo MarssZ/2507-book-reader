@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 3: 模拟人脑的学习过程 (v3)</title>
+    <style>
+        /* 字体与基础设置 */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f2f5;
+            font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow: hidden;
+        }
+
+        /* 画布定义 */
+        .slide-container {
+            width: 1000px;
+            height: 562.5px; /* 16:9 ratio */
+            background-color: #FFFFFF;
+            display: flex;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* 功能分区：文本区与视觉区 */
+        .text-panel {
+            width: 35%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+            color: #333333;
+        }
+
+        .svg-panel {
+            width: 65%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+
+        /* 文本区样式 */
+        .text-panel .quote {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.5;
+            border-left: 5px solid #007AFF;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .text-panel .process-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .text-panel .process-list li {
+            font-size: 16px;
+            font-weight: 500;
+            padding: 10px 0 10px 20px;
+            position: relative;
+            opacity: 0;
+            animation: fadeInListItem 0.5s forwards;
+        }
+        
+        .process-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #cccccc;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .process-list li.active::before {
+            background-color: #007AFF;
+            transform: translateY(-50%) scale(1.2);
+        }
+        
+        .text-panel .question {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #555555;
+            margin-top: 20px;
+        }
+        
+        /* SVG 动画控制 (简化为淡入和核心效果) */
+        .svg-content .element {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+
+        /* --- 动画序列 --- */
+        /* Phase 1: 文件化 (0-3s) */
+        .file-a { animation-delay: 0.5s; }
+        .file-c { animation-delay: 1.5s; }
+
+        /* Phase 2: AI建议连接 (3-6s) */
+        .ai-icon { animation-delay: 3s; }
+        .connection-line {
+            stroke-dasharray: 10 5;
+            stroke-dashoffset: 350;
+            animation: drawLine 1.5s ease-in-out 4s forwards;
+        }
+
+        /* Phase 3: 审判者判断 (6-9s) */
+        .human-icon { animation-delay: 6s; }
+        .check-mark {
+            transform-origin: center;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 7s forwards;
+        }
+
+        /* Phase 4: 知识沉淀 (9-12s) */
+        .final-line {
+             animation: solidify 1s ease-in-out 9s forwards;
+        }
+        .file-a, .file-c {
+             /* 文件发光效果 */
+            animation: fadeIn 0.5s forwards, glowEffect 1s ease-in-out 9s forwards;
+        }
+
+
+        /* Keyframes */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInListItem { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes drawLine { to { stroke-dashoffset: 0; } }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes solidify {
+             from { opacity: 0; } to { opacity: 1; }
+        }
+        @keyframes glowEffect {
+            from { filter: none; } to { filter: url(#glow); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <div class="text-panel">
+            <div>
+                <div class="quote">学习的本质，<br>不是记住，<br>而是连接。</div>
+                <ol class="process-list" id="process-list">
+                    <li>概念 → 文件化存储</li>
+                    <li>AI → 发现文件间潜在连接</li>
+                    <li>审判者 → 判断连接价值</li>
+                    <li>连接 → 沉淀为知识</li>
+                </ol>
+            </div>
+            <div class="question">如果AI能帮我们发现万物间潜在的联系，我们的创造力会被如何引爆？</div>
+        </div>
+        <div class="svg-panel">
+            <svg class="svg-content" width="100%" height="100%" viewBox="0 0 650 400">
+                <defs>
+                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="6" result="coloredBlur" in="SourceGraphic"></feGaussianBlur>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"></feMergeNode>
+                            <feMergeNode in="SourceGraphic"></feMergeNode>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <line class="element final-line" x1="160" y1="100" x2="490" y2="300" stroke="#34C759" stroke-width="4" stroke-linecap="round"/>
+
+                <line class="element connection-line" x1="160" y1="100" x2="490" y2="300" stroke="#007AFF" stroke-width="3"/>
+
+                <g class="element file-a" transform="translate(100, 50)">
+                    <path d="M48.5,16.5l-11-11H9.5c-1.1,0-2,0.9-2,2v48c0,1.1,0.9,2,2,2h45c1.1,0,2-0.9,2-2V18.5C56.5,17.4,55.6,16.5,54.5,16.5z" fill="#EAEAF2"/>
+                    <path d="M37.5,5.5v11h11" fill="none" stroke="#C8C8E2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="32" y="47" font-size="20" font-weight="700" text-anchor="middle" fill="#333">A</text>
+                </g>
+                <g class="element file-c" transform="translate(430, 250)">
+                    <path d="M48.5,16.5l-11-11H9.5c-1.1,0-2,0.9-2,2v48c0,1.1,0.9,2,2,2h45c1.1,0,2-0.9,2-2V18.5C56.5,17.4,55.6,16.5,54.5,16.5z" fill="#EAEAF2"/>
+                    <path d="M37.5,5.5v11h11" fill="none" stroke="#C8C8E2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="32" y="47" font-size="20" font-weight="700" text-anchor="middle" fill="#333">C</text>
+                </g>
+
+                <g class="element ai-icon" transform="translate(20, 180) scale(1.4)">
+                    <path d="M39.9,19.9h-2c-0.8-3.4-3.8-6-7.4-6s-6.6,2.6-7.4,6h-2c-3.4,0-6.1,2.7-6.1,6.1v4c0,3.4,2.7,6.1,6.1,6.1h18.8 c3.4,0,6.1-2.7,6.1-6.1v-4C46,22.6,43.3,19.9,39.9,19.9z" fill="#007AFF"/>
+                    <circle cx="21.5" cy="22.5" r="1.5" fill="#FFFFFF"/>
+                    <circle cx="30.5" cy="22.5" r="1.5" fill="#FFFFFF"/>
+                    <path d="M32.5,13.9c0,1.1-0.9,2-2,2s-2-0.9-2-2" fill="#007AFF"/>
+                </g>
+
+                <g class="element human-icon" transform="translate(560, 100) scale(1.4)">
+                    <circle cx="24" cy="24" r="20" fill="#34C759"/>
+                    <path d="M24,28.5c-6.1,0-11,4.9-11,11v0c0,1.9,1.6,3.5,3.5,3.5h15c1.9,0,3.5-1.6,3.5-3.5v0 C35,33.4,30.1,28.5,24,28.5z" fill="#FFFFFF"/>
+                    <circle cx="24" cy="18.5" r="6" fill="#FFFFFF"/>
+                </g>
+                <g class="element check-mark" transform="translate(320, 150) scale(1.8)">
+                    <path d="M10 20 L20 30 L40 10" stroke="#34C759" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+            </svg>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const listItems = document.querySelectorAll("#process-list li");
+            const animationSteps = [500, 3000, 6000, 9000]; // Corresponds to animation-delay in CSS
+
+            function updateActiveStep(time) {
+                listItems.forEach((li, index) => {
+                    const stepTime = animationSteps[index];
+                    const nextStepTime = animationSteps[index + 1] || Infinity;
+                    if (time >= stepTime && time < nextStepTime) {
+                        li.classList.add('active');
+                    } else {
+                        li.classList.remove('active');
+                    }
+                });
+            }
+
+            let startTime = Date.now();
+            function animate() {
+                const elapsedTime = Date.now() - startTime;
+                updateActiveStep(elapsedTime);
+                if (elapsedTime < 12000) { // Total animation duration
+                    requestAnimationFrame(animate);
+                } else {
+                    listItems.forEach(li => li.classList.remove('active'));
+                    if (listItems.length > 0) {
+                        listItems[listItems.length - 1].classList.add('active');
+                    }
+                }
+            }
+            if (listItems.length > 0) {
+                requestAnimationFrame(animate);
+            }
+        });
+    </script>
+</body>
+</html>

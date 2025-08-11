@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌀 2D向量场旋度交互探索器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 25px;
+        }
+        
+        .canvas-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .controls-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .control-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        canvas {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: crosshair;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .field-selector {
+            margin-bottom: 20px;
+        }
+        
+        .field-selector h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .field-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .field-btn {
+            padding: 12px;
+            border: 2px solid #3498db;
+            background: white;
+            color: #3498db;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .field-btn:hover {
+            background: #3498db;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .field-btn.active {
+            background: #3498db;
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .curl-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .curl-info h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .curl-formula {
+            background: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .point-analysis {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .point-analysis h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .analysis-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            padding: 5px;
+            background: white;
+            border-radius: 4px;
+        }
+        
+        .visualization-controls {
+            background: #f1f3f4;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .visualization-controls h4 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            transform: scale(1.2);
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            pointer-events: none;
+            z-index: 1000;
+            max-width: 200px;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9em;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+        
+        .instructions {
+            background: #e8f5e8;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+        
+        .math-explanation {
+            background: #f0f0f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .math-explanation h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .step-calculation {
+            background: white;
+            margin: 8px 0;
+            padding: 8px;
+            border-radius: 4px;
+            border-left: 3px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌀 2D向量场旋度交互探索器</h1>
+            <p>探索 ∇×F = ∂Fy/∂x - ∂Fx/∂y 的几何直觉与数学本质</p>
+        </div>
+        
+        <div class="main-layout">
+            <div class="canvas-section">
+                <canvas id="mainCanvas" width="900" height="700"></canvas>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #3498db;"></div>
+                        <span>向量场</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #e74c3c;"></div>
+                        <span>正旋度 (逆时针)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #9b59b6;"></div>
+                        <span>负旋度 (顺时针)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #95a5a6;"></div>
+                        <span>零旋度</span>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <strong>🎯 操作指南：</strong>
+                    <br>• 点击画布任意位置查看该点的旋度计算详情
+                    <br>• 选择不同向量场类型体验旋度的变化
+                    <br>• 观察颜色编码：红色=正旋度(逆时针)，紫色=负旋度(顺时针)
+                </div>
+            </div>
+            
+            <div class="controls-section">
+                <div class="control-panel field-selector">
+                    <h3>🌊 向量场类型</h3>
+                    <div class="field-buttons">
+                        <button class="field-btn active" data-field="zero">零场</button>
+                        <button class="field-btn" data-field="uniform">均匀场</button>
+                        <button class="field-btn" data-field="rotation">旋转场</button>
+                        <button class="field-btn" data-field="vortex">涡旋场</button>
+                        <button class="field-btn" data-field="shear">剪切场</button>
+                        <button class="field-btn" data-field="radial">径向场</button>
+                    </div>
+                    
+                    <div class="curl-info">
+                        <h4>📐 当前向量场</h4>
+                        <div class="curl-formula" id="currentField">F = (0, 0)</div>
+                        <div class="curl-formula" id="currentCurl">∇×F = 0</div>
+                    </div>
+                </div>
+                
+                <div class="control-panel visualization-controls">
+                    <h4>👁️ 显示选项</h4>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="showVectors" checked>
+                            <span>显示向量箭头</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" id="showCurlColors" checked>
+                            <span>显示旋度颜色场</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" id="showCurlValues" checked>
+                            <span>显示旋度数值</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" id="showGrid">
+                            <span>显示网格</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="control-panel point-analysis" id="pointAnalysis" style="display: none;">
+                    <h4>🔍 点击位置分析</h4>
+                    <div class="analysis-row">
+                        <span>坐标:</span>
+                        <span id="clickPosition">(0, 0)</span>
+                    </div>
+                    <div class="analysis-row">
+                        <span>向量值:</span>
+                        <span id="vectorValue">(0, 0)</span>
+                    </div>
+                    <div class="analysis-row">
+                        <span>旋度值:</span>
+                        <span id="curlValue">0</span>
+                    </div>
+                    
+                    <div class="math-explanation">
+                        <h4>🧮 计算过程</h4>
+                        <div class="step-calculation" id="partialFy">∂Fy/∂x = ?</div>
+                        <div class="step-calculation" id="partialFx">∂Fx/∂y = ?</div>
+                        <div class="step-calculation" id="curlResult">∇×F = ∂Fy/∂x - ∂Fx/∂y = ?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="tooltip" class="tooltip" style="display: none;"></div>
+
+    <script>
+        class CurlExplorer {
+            constructor() {
+                this.canvas = document.getElementById('mainCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.centerX = this.canvas.width / 2;
+                this.centerY = this.canvas.height / 2;
+                
+                this.currentFieldType = 'zero';
+                this.clickedPoint = null;
+                
+                this.fieldTypes = {
+                    zero: {
+                        name: '零场',
+                        fx: (x, y) => 0,
+                        fy: (x, y) => 0,
+                        curl: (x, y) => 0,
+                        description: 'F = (0, 0)',
+                        curlDesc: '∇×F = 0'
+                    },
+                    uniform: {
+                        name: '均匀场',
+                        fx: (x, y) => 0.5,
+                        fy: (x, y) => 0.3,
+                        curl: (x, y) => 0,
+                        description: 'F = (0.5, 0.3)',
+                        curlDesc: '∇×F = 0 - 0 = 0'
+                    },
+                    rotation: {
+                        name: '旋转场',
+                        fx: (x, y) => -(y - this.centerY) * 0.003,
+                        fy: (x, y) => (x - this.centerX) * 0.003,
+                        curl: (x, y) => 0.006,
+                        description: 'F = (-0.003y, 0.003x)',
+                        curlDesc: '∇×F = 0.003 - (-0.003) = 0.006'
+                    },
+                    vortex: {
+                        name: '涡旋场',
+                        fx: (x, y) => {
+                            const dx = x - this.centerX;
+                            const dy = y - this.centerY;
+                            const r2 = dx*dx + dy*dy + 1;
+                            return -dy / r2 * 5000;
+                        },
+                        fy: (x, y) => {
+                            const dx = x - this.centerX;
+                            const dy = y - this.centerY;
+                            const r2 = dx*dx + dy*dy + 1;
+                            return dx / r2 * 5000;
+                        },
+                        curl: (x, y) => {
+                            const dx = x - this.centerX;
+                            const dy = y - this.centerY;
+                            const r2 = dx*dx + dy*dy + 1;
+                            return 2 * 5000 / r2;
+                        },
+                        description: 'F = (-y/r², x/r²)',
+                        curlDesc: '∇×F = 2/r² (中心最大)'
+                    },
+                    shear: {
+                        name: '剪切场',
+                        fx: (x, y) => (y - this.centerY) * 0.002,
+                        fy: (x, y) => 0,
+                        curl: (x, y) => -0.002,
+                        description: 'F = (0.002y, 0)',
+                        curlDesc: '∇×F = 0 - 0.002 = -0.002'
+                    },
+                    radial: {
+                        name: '径向场',
+                        fx: (x, y) => (x - this.centerX) * 0.002,
+                        fy: (x, y) => (y - this.centerY) * 0.002,
+                        curl: (x, y) => 0,
+                        description: 'F = (0.002x, 0.002y)',
+                        curlDesc: '∇×F = 0.002 - 0.002 = 0'
+                    }
+                };
+                
+                this.setupEventListeners();
+                this.updateFieldInfo();
+                this.draw();
+            }
+            
+            setupEventListeners() {
+                // 向量场选择按钮
+                document.querySelectorAll('.field-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.field-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        this.currentFieldType = btn.dataset.field;
+                        this.updateFieldInfo();
+                        this.draw();
+                    });
+                });
+                
+                // 显示选项复选框
+                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.addEventListener('change', () => {
+                        this.draw();
+                    });
+                });
+                
+                // 画布点击事件
+                this.canvas.addEventListener('click', (e) => {
+                    const rect = this.canvas.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    this.clickedPoint = { x, y };
+                    this.updatePointAnalysis(x, y);
+                    this.draw();
+                });
+                
+                // 鼠标悬停事件
+                this.canvas.addEventListener('mousemove', (e) => {
+                    this.showTooltip(e);
+                });
+                
+                this.canvas.addEventListener('mouseleave', () => {
+                    document.getElementById('tooltip').style.display = 'none';
+                });
+            }
+            
+            getCurrentField() {
+                return this.fieldTypes[this.currentFieldType];
+            }
+            
+            updateFieldInfo() {
+                const field = this.getCurrentField();
+                document.getElementById('currentField').textContent = field.description;
+                document.getElementById('currentCurl').textContent = field.curlDesc;
+            }
+            
+            updatePointAnalysis(x, y) {
+                const field = this.getCurrentField();
+                const fx = field.fx(x, y);
+                const fy = field.fy(x, y);
+                const curl = field.curl(x, y);
+                
+                // 转换为数学坐标系
+                const mathX = x - this.centerX;
+                const mathY = this.centerY - y;
+                
+                document.getElementById('clickPosition').textContent = `(${mathX.toFixed(0)}, ${mathY.toFixed(0)})`;
+                document.getElementById('vectorValue').textContent = `(${fx.toFixed(3)}, ${fy.toFixed(3)})`;
+                document.getElementById('curlValue').textContent = curl.toFixed(4);
+                
+                // 更新计算步骤
+                this.updateCalculationSteps(x, y, field);
+                
+                document.getElementById('pointAnalysis').style.display = 'block';
+            }
+            
+            updateCalculationSteps(x, y, field) {
+                // 数值微分计算偏导数
+                const h = 1; // 微小增量
+                
+                // ∂Fy/∂x
+                const fyRight = field.fy(x + h, y);
+                const fyLeft = field.fy(x - h, y);
+                const partialFyX = (fyRight - fyLeft) / (2 * h);
+                
+                // ∂Fx/∂y  
+                const fxUp = field.fx(x, y - h);
+                const fxDown = field.fx(x, y + h);
+                const partialFxY = (fxDown - fxUp) / (2 * h);
+                
+                const curlValue = partialFyX - partialFxY;
+                
+                document.getElementById('partialFy').textContent = `∂Fy/∂x ≈ ${partialFyX.toFixed(4)}`;
+                document.getElementById('partialFx').textContent = `∂Fx/∂y ≈ ${partialFxY.toFixed(4)}`;
+                document.getElementById('curlResult').textContent = `∇×F = ${partialFyX.toFixed(4)} - (${partialFxY.toFixed(4)}) = ${curlValue.toFixed(4)}`;
+            }
+            
+            draw() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                if (document.getElementById('showGrid').checked) {
+                    this.drawGrid();
+                }
+                
+                if (document.getElementById('showCurlColors').checked) {
+                    this.drawCurlField();
+                }
+                
+                if (document.getElementById('showVectors').checked) {
+                    this.drawVectorField();
+                }
+                
+                if (document.getElementById('showCurlValues').checked) {
+                    this.drawCurlValues();
+                }
+                
+                if (this.clickedPoint) {
+                    this.drawClickedPoint();
+                }
+                
+                this.drawAxes();
+            }
+            
+            drawGrid() {
+                const step = 50;
+                this.ctx.strokeStyle = '#f0f0f0';
+                this.ctx.lineWidth = 1;
+                
+                for (let x = 0; x < this.canvas.width; x += step) {
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(x, 0);
+                    this.ctx.lineTo(x, this.canvas.height);
+                    this.ctx.stroke();
+                }
+                
+                for (let y = 0; y < this.canvas.height; y += step) {
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(0, y);
+                    this.ctx.lineTo(this.canvas.width, y);
+                    this.ctx.stroke();
+                }
+            }
+            
+            drawAxes() {
+                this.ctx.strokeStyle = '#666';
+                this.ctx.lineWidth = 2;
+                
+                // X轴
+                this.ctx.beginPath();
+                this.ctx.moveTo(0, this.centerY);
+                this.ctx.lineTo(this.canvas.width, this.centerY);
+                this.ctx.stroke();
+                
+                // Y轴
+                this.ctx.beginPath();
+                this.ctx.moveTo(this.centerX, 0);
+                this.ctx.lineTo(this.centerX, this.canvas.height);
+                this.ctx.stroke();
+                
+                // 原点标记
+                this.ctx.fillStyle = '#666';
+                this.ctx.font = '14px sans-serif';
+                this.ctx.fillText('O', this.centerX + 5, this.centerY - 5);
+            }
+            
+            drawVectorField() {
+                const step = 40;
+                const scale = 80;
+                const field = this.getCurrentField();
+                
+                for (let x = step; x < this.canvas.width; x += step) {
+                    for (let y = step; y < this.canvas.height; y += step) {
+                        const fx = field.fx(x, y);
+                        const fy = field.fy(x, y);
+                        
+                        if (Math.abs(fx) < 0.001 && Math.abs(fy) < 0.001) continue;
+                        
+                        this.ctx.strokeStyle = '#3498db';
+                        this.ctx.lineWidth = 2;
+                        
+                        const endX = x + fx * scale;
+                        const endY = y + fy * scale;
+                        
+                        // 向量箭头
+                        this.ctx.beginPath();
+                        this.ctx.moveTo(x, y);
+                        this.ctx.lineTo(endX, endY);
+                        this.ctx.stroke();
+                        
+                        // 箭头头部
+                        const angle = Math.atan2(fy, fx);
+                        const len = Math.sqrt(fx*fx + fy*fy) * scale;
+                        
+                        if (len > 8) {
+                            this.ctx.beginPath();
+                            this.ctx.moveTo(endX, endY);
+                            this.ctx.lineTo(endX - 8 * Math.cos(angle - 0.3), endY - 8 * Math.sin(angle - 0.3));
+                            this.ctx.moveTo(endX, endY);
+                            this.ctx.lineTo(endX - 8 * Math.cos(angle + 0.3), endY - 8 * Math.sin(angle + 0.3));
+                            this.ctx.stroke();
+                        }
+                    }
+                }
+            }
+            
+            drawCurlField() {
+                const step = 20;
+                const field = this.getCurrentField();
+                
+                for (let x = step; x < this.canvas.width; x += step) {
+                    for (let y = step; y < this.canvas.height; y += step) {
+                        const curl = field.curl(x, y);
+                        
+                        // 颜色编码
+                        let color;
+                        if (Math.abs(curl) < 0.0001) {
+                            color = '#95a5a6'; // 灰色 - 零旋度
+                        } else if (curl > 0) {
+                            const intensity = Math.min(1, Math.abs(curl) / 0.01);
+                            color = `rgba(231, 76, 60, ${0.3 + 0.7 * intensity})`; // 红色 - 正旋度
+                        } else {
+                            const intensity = Math.min(1, Math.abs(curl) / 0.01);
+                            color = `rgba(155, 89, 182, ${0.3 + 0.7 * intensity})`; // 紫色 - 负旋度
+                        }
+                        
+                        this.ctx.fillStyle = color;
+                        this.ctx.fillRect(x - step/2, y - step/2, step, step);
+                    }
+                }
+            }
+            
+            drawCurlValues() {
+                const step = 80;
+                const field = this.getCurrentField();
+                
+                this.ctx.fillStyle = '#2c3e50';
+                this.ctx.font = '12px monospace';
+                this.ctx.textAlign = 'center';
+                
+                for (let x = step; x < this.canvas.width; x += step) {
+                    for (let y = step; y < this.canvas.height; y += step) {
+                        const curl = field.curl(x, y);
+                        if (Math.abs(curl) > 0.0001) {
+                            this.ctx.fillText(curl.toFixed(3), x, y + 4);
+                        }
+                    }
+                }
+                
+                this.ctx.textAlign = 'left';
+            }
+            
+            drawClickedPoint() {
+                const { x, y } = this.clickedPoint;
+                
+                // 高亮点击的点
+                this.ctx.fillStyle = '#f39c12';
+                this.ctx.strokeStyle = '#e67e22';
+                this.ctx.lineWidth = 3;
+                
+                this.ctx.beginPath();
+                this.ctx.arc(x, y, 8, 0, 2 * Math.PI);
+                this.ctx.fill();
+                this.ctx.stroke();
+                
+                // 十字标记
+                this.ctx.strokeStyle = '#e67e22';
+                this.ctx.lineWidth = 2;
+                this.ctx.beginPath();
+                this.ctx.moveTo(x - 15, y);
+                this.ctx.lineTo(x + 15, y);
+                this.ctx.moveTo(x, y - 15);
+                this.ctx.lineTo(x, y + 15);
+                this.ctx.stroke();
+            }
+            
+            showTooltip(e) {
+                const rect = this.canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const field = this.getCurrentField();
+                const fx = field.fx(x, y);
+                const fy = field.fy(x, y);
+                const curl = field.curl(x, y);
+                
+                const mathX = x - this.centerX;
+                const mathY = this.centerY - y;
+                
+                const tooltip = document.getElementById('tooltip');
+                tooltip.innerHTML = `
+                    位置: (${mathX.toFixed(0)}, ${mathY.toFixed(0)})<br>
+                    向量: (${fx.toFixed(3)}, ${fy.toFixed(3)})<br>
+                    旋度: ${curl.toFixed(4)}<br>
+                    <small>点击查看详细计算</small>
+                `;
+                
+                tooltip.style.display = 'block';
+                tooltip.style.left = (e.clientX + 10) + 'px';
+                tooltip.style.top = (e.clientY - 10) + 'px';
+            }
+        }
+        
+        // 初始化
+        window.onload = function() {
+            new CurlExplorer();
+        };
+    </script>
+</body>
+</html>

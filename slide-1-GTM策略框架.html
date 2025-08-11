@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTM策略框架</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .slide {
+            width: 1000px;
+            height: 562px;
+            background: white;
+            position: relative;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .title {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .subtitle {
+            position: absolute;
+            top: 65px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 16px;
+            color: #7f8c8d;
+            text-align: center;
+        }
+        
+        .pipeline {
+            position: absolute;
+            top: 120px;
+            left: 50px;
+            right: 50px;
+            height: 320px;
+        }
+        
+        .stage {
+            position: absolute;
+            width: 160px;
+            height: 240px;
+            border-radius: 10px;
+            padding: 15px;
+            box-sizing: border-box;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .stage h3 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .stage-subtitle {
+            font-size: 10px;
+            text-align: center;
+            opacity: 0.9;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+        
+        .stage ul {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .stage li {
+            margin: 0;
+            font-size: 11px;
+            color: #2c3e50;
+            line-height: 1.4;
+            padding: 8px 10px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        
+        .stage li:hover {
+            transform: translateX(2px);
+        }
+        
+        .stage1 li {
+            background: rgba(255, 255, 255, 0.9);
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 4px rgba(52, 152, 219, 0.2);
+        }
+        
+        .stage1 li:hover {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 3px 6px rgba(52, 152, 219, 0.3);
+        }
+        
+        .stage2 li {
+            background: rgba(255, 255, 255, 0.9);
+            border-left: 4px solid #2ecc71;
+            box-shadow: 0 2px 4px rgba(46, 204, 113, 0.2);
+        }
+        
+        .stage2 li:hover {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 3px 6px rgba(46, 204, 113, 0.3);
+        }
+        
+        .stage3 li {
+            background: rgba(255, 255, 255, 0.9);
+            border-left: 4px solid #f39c12;
+            box-shadow: 0 2px 4px rgba(243, 156, 18, 0.2);
+        }
+        
+        .stage3 li:hover {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 3px 6px rgba(243, 156, 18, 0.3);
+        }
+        
+        .stage4 li {
+            background: rgba(255, 255, 255, 0.9);
+            border-left: 4px solid #e74c3c;
+            box-shadow: 0 2px 4px rgba(231, 76, 60, 0.2);
+        }
+        
+        .stage4 li:hover {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 3px 6px rgba(231, 76, 60, 0.3);
+        }
+        
+        .stage5 li {
+            background: rgba(255, 255, 255, 0.9);
+            border-left: 4px solid #9b59b6;
+            box-shadow: 0 2px 4px rgba(155, 89, 182, 0.2);
+        }
+        
+        .stage5 li:hover {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 3px 6px rgba(155, 89, 182, 0.3);
+        }
+        
+        .stage li .main-term {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .stage li .description {
+            font-weight: normal;
+            color: #7f8c8d;
+            font-size: 8px;
+        }
+        
+        .stage1 {
+            left: 0px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .stage2 {
+            left: 190px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+        
+        .stage3 {
+            left: 380px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+        
+        .stage4 {
+            left: 570px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .stage5 {
+            left: 760px;
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+        
+        .arrow {
+            position: absolute;
+            top: 100px;
+            width: 20px;
+            height: 2px;
+            background: #bdc3c7;
+        }
+        
+        .arrow:after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid #bdc3c7;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+        
+        .arrow1 { left: 170px; }
+        .arrow2 { left: 360px; }
+        .arrow3 { left: 550px; }
+        .arrow4 { left: 740px; }
+        
+        .necessity-box {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            right: 50px;
+            height: 80px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        
+        .necessity-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .necessity-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            font-size: 10px;
+            color: #5d6d7e;
+            line-height: 1.2;
+        }
+        
+        .flow-line {
+            position: absolute;
+            top: 310px;
+            left: 80px;
+            right: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #3498db, #2ecc71, #f39c12, #e74c3c, #9b59b6);
+            border-radius: 2px;
+        }
+        
+        .input-output {
+            position: absolute;
+            font-size: 12px;
+            color: #7f8c8d;
+            font-weight: bold;
+        }
+        
+        .input {
+            left: 20px;
+            top: 200px;
+            transform: rotate(-90deg);
+            transform-origin: center;
+        }
+        
+        .output {
+            right: 20px;
+            top: 200px;
+            transform: rotate(90deg);
+            transform-origin: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="title">产品上市策略 (GTM Strategy)</div>
+        <div class="subtitle">从"为什么"到"是什么"到"如何做"</div>
+        
+        <div class="input">产品</div>
+        <div class="output">成功获客</div>
+        
+        <div class="pipeline">
+            <div class="stage stage1">
+                <h3>市场洞察与战略定位</h3>
+                <div class="stage-subtitle">定义战场和旗帜</div>
+                <ul>
+                    <li><span class="main-term">市场细分</span><span class="description">：选择战场</span></li>
+                    <li><span class="main-term">客户画像</span><span class="description">：锁定对手</span></li>
+                    <li><span class="main-term">价值主张</span><span class="description">：给出理由</span></li>
+                    <li><span class="main-term">产品定位</span><span class="description">：树立旗帜</span></li>
+                </ul>
+            </div>
+            
+            <div class="arrow arrow1"></div>
+            
+            <div class="stage stage2">
+                <h3>商业模式与定价</h3>
+                <div class="stage-subtitle">设计交易规则</div>
+                <ul>
+                    <li><span class="main-term">定价模型</span><span class="description">：怎么收钱</span></li>
+                    <li><span class="main-term">价格水平</span><span class="description">：收多少钱</span></li>
+                    <li><span class="main-term">收入预测</span><span class="description">：能赚多少钱</span></li>
+                    <li><span class="main-term">盈利逻辑</span><span class="description">：持续赚钱</span></li>
+                </ul>
+            </div>
+            
+            <div class="arrow arrow2"></div>
+            
+            <div class="stage stage3">
+                <h3>渠道通路与分销</h3>
+                <div class="stage-subtitle">建设连接桥梁</div>
+                <ul>
+                    <li><span class="main-term">销售渠道</span><span class="description">：怎么卖出去</span></li>
+                    <li><span class="main-term">营销渠道</span><span class="description">：怎么被发现</span></li>
+                    <li><span class="main-term">渠道管理</span><span class="description">：如何协同</span></li>
+                    <li><span class="main-term">覆盖策略</span><span class="description">：触达范围</span></li>
+                </ul>
+            </div>
+            
+            <div class="arrow arrow3"></div>
+            
+            <div class="stage stage4">
+                <h3>市场推广与销售赋能</h3>
+                <div class="stage-subtitle">策略变现</div>
+                <ul>
+                    <li><span class="main-term">品牌内容</span><span class="description">：说什么话</span></li>
+                    <li><span class="main-term">需求生成</span><span class="description">：找到线索</span></li>
+                    <li><span class="main-term">销售流程</span><span class="description">：标准转化</span></li>
+                    <li><span class="main-term">销售工具</span><span class="description">：统一武器</span></li>
+                </ul>
+            </div>
+            
+            <div class="arrow arrow4"></div>
+            
+            <div class="stage stage5">
+                <h3>客户成功与衡量指标</h3>
+                <div class="stage-subtitle">价值兑现与优化</div>
+                <ul>
+                    <li><span class="main-term">用户上手</span><span class="description">：快速体验价值</span></li>
+                    <li><span class="main-term">客户成功</span><span class="description">：持续创造价值</span></li>
+                    <li><span class="main-term">关键指标</span><span class="description">：数据驱动优化</span></li>
+                    <li><span class="main-term">反馈循环</span><span class="description">：持续改进</span></li>
+                </ul>
+            </div>
+            
+            <div class="flow-line"></div>
+        </div>
+        
+        <div class="necessity-box">
+            <div class="necessity-title">各环节存在必要性</div>
+            <div class="necessity-grid">
+                <div>不知道和谁打、为什么打，后面都是瞎忙</div>
+                <div>不设计好规则，再好的产品也变不成钱</div>
+                <div>产品和客户之间没有桥梁，永远是两座孤岛</div>
+                <div>再好的策略不执行就是PPT，执行不标准就是碰运气</div>
+                <div>获客只是开始，让客户成功才能实现商业闭环</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
