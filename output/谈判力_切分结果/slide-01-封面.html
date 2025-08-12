@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>原则式谈判：进入四维世界</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: white;
+            color: #333;
+        }
+        .slide {
+            width: 1000px;
+            height: 562.5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        .main-title {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2E5BBA;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+        .subtitle {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+        .dimension-preview {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .dimension-box {
+            background: linear-gradient(135deg, #2E5BBA, #4A7BC8);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+        .dimension-box:hover {
+            transform: translateY(-5px);
+        }
+        .author {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-size: 16px;
+            color: #999;
+        }
+        .decoration {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            width: 100px;
+            height: 100px;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <svg class="decoration" viewBox="0 0 100 100">
+            <path d="M10,50 Q30,10 50,50 T90,50" stroke="#2E5BBA" stroke-width="2" fill="none"/>
+            <circle cx="20" cy="50" r="3" fill="#FF6B35"/>
+            <circle cx="50" cy="30" r="3" fill="#FF6B35"/>
+            <circle cx="80" cy="50" r="3" fill="#FF6B35"/>
+        </svg>
+        
+        <h1 class="main-title">原则式谈判</h1>
+        <p class="subtitle">进入四维世界</p>
+        
+        <div class="dimension-preview">
+            <div class="dimension-box">第一维：人事分离</div>
+            <div class="dimension-box">第二维：利益透视</div>
+            <div class="dimension-box">第三维：选择创造</div>
+            <div class="dimension-box">第四维：标准锚定</div>
+        </div>
+        
+        <div class="author">基于《谈判力》核心理念</div>
+    </div>
+</body>
+</html>

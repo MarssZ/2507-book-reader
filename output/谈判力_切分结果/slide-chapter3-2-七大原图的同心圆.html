@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新模型揭示 - 人性七大原力</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: white;
+            color: #2C3E50;
+            overflow: hidden;
+        }
+        
+        .slide {
+            width: 1000px;
+            height: 562px;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .title {
+            font-size: 48px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2C3E50;
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #E67E22;
+            font-weight: bold;
+        }
+        
+        .ecosystem-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex: 1;
+            gap: 60px;
+        }
+        
+        .circles-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .legend {
+            flex: 1;
+            background: #F8F9FA;
+            padding: 40px;
+            border-radius: 15px;
+            border: 3px solid #E67E22;
+        }
+        
+        .legend-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2C3E50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+        
+        .legend-color {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin-right: 15px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        
+        .legend-content {
+            flex: 1;
+        }
+        
+        .legend-name {
+            font-weight: bold;
+            color: #2C3E50;
+            margin-bottom: 5px;
+        }
+        
+        .legend-desc {
+            color: #34495E;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .legend-needs {
+            font-size: 13px;
+            color: #7F8C8D;
+            margin-top: 5px;
+        }
+        
+        .core { background: #E74C3C; }
+        .middle { background: #3498DB; }
+        .outer { background: #9B59B6; }
+        
+        .insight {
+            position: absolute;
+            top: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12;
+            color: #2C3E50;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="title">
+            三脑层级<br>七大原力
+        </div>
+        
+        <div class="subtitle">
+            从脑干到新皮质的进化架构
+        </div>
+        
+        <div class="ecosystem-container">
+            <div class="circles-section">
+                <svg width="350" height="350" viewBox="0 0 350 350">
+                    <!-- 新皮质层：认知意义 -->
+                    <circle cx="175" cy="175" r="160" fill="#9B59B6" opacity="0.15" stroke="#9B59B6" stroke-width="4"/>
+                    <text x="175" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#9B59B6">新皮质层</text>
+                    <text x="175" y="50" text-anchor="middle" font-size="12" fill="#9B59B6">“不要死”认知·意义</text>
+                    
+                    <!-- 边缘系统层：情感社交 -->
+                    <circle cx="175" cy="175" r="110" fill="#3498DB" opacity="0.2" stroke="#3498DB" stroke-width="4"/>
+                    <text x="175" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#3498DB">边缘系统层</text>
+                    <text x="175" y="105" text-anchor="middle" font-size="12" fill="#3498DB">"不要被抛弃" 情感·社交</text>
+                    
+                    <!-- 脑干层：生存反射 -->
+                    <circle cx="175" cy="175" r="60" fill="#E74C3C" opacity="0.25" stroke="#E74C3C" stroke-width="4"/>
+                    <text x="175" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#E74C3C">脑干层</text>
+                    <text x="175" y="155" text-anchor="middle" font-size="12" fill="#E74C3C">"不要失去自我" 生存·反射</text>
+                    
+                    <!-- 脑干层的两个需求 -->
+                    <rect x="130" y="185" width="90" height="18" fill="white" opacity="0.9" rx="9"/>
+                    <text x="175" y="196" text-anchor="middle" font-size="11" font-weight="bold" fill="#E74C3C">生存安全</text>
+                    
+                    <rect x="130" y="205" width="90" height="18" fill="white" opacity="0.9" rx="9"/>
+                    <text x="175" y="216" text-anchor="middle" font-size="11" font-weight="bold" fill="#E74C3C">确定预测</text>
+                    
+                    <!-- 边缘系统的三个需求 -->
+                    <rect x="60" y="120" width="70" height="18" fill="white" opacity="0.9" rx="9"/>
+                    <text x="95" y="131" text-anchor="middle" font-size="11" font-weight="bold" fill="#3498DB">归属连接</text>
+                    
+                    <rect x="220" y="120" width="70" height="18" fill="white" opacity="0.9" rx="9"/>
+                    <text x="255" y="131" text-anchor="middle" font-size="11" font-weight="bold" fill="#3498DB">社会地位</text>
+                    
+                    <rect x="130" y="260" width="90" height="18" fill="white" opacity="0.9" rx="9"/>
+                    <text x="175" y="271" text-anchor="middle" font-size="11" font-weight="bold" fill="#3498DB">公平正义</text>
+                    
+                    <!-- 新皮质层的两个需求 -->
+                    <rect x="50" y="50" width="70" height="18" fill="white" opacity="0.9" rx="9"/>
+                    <text x="85" y="61" text-anchor="middle" font-size="11" font-weight="bold" fill="#9B59B6">自主控制</text>
+                    
+                    <rect x="230" y="50" width="70" height="18" fill="white" opacity="0.9" rx="9"/>
+                    <text x="265" y="61" text-anchor="middle" font-size="11" font-weight="bold" fill="#9B59B6">意义超越</text>
+                    
+                    <!-- 箭头表示进化方向 -->
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" 
+                         refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#E67E22" />
+                        </marker>
+                    </defs>
+                    <path d="M 320 320 Q 340 300 320 280" stroke="#E67E22" stroke-width="2" 
+                          fill="none" marker-end="url(#arrowhead)"/>
+                    <text x="330" y="300" font-size="10" fill="#E67E22">进化</text>
+                </svg>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-title">三脑层级架构</div>
+                
+                <div class="legend-item">
+                    <div class="legend-color core"></div>
+                    <div class="legend-content">
+                        <div class="legend-name">脑干层（生存反射）</div>
+                        <div class="legend-desc">保持生物体存活的基础反射</div>
+                        <div class="legend-needs">生存安全 + 确定预测</div>
+                    </div>
+                </div>
+                
+                <div class="legend-item">
+                    <div class="legend-color middle"></div>
+                    <div class="legend-content">
+                        <div class="legend-name">边缘系统（情感社交）</div>
+                        <div class="legend-desc">在群体中生存和繁衍的情感回路</div>
+                        <div class="legend-needs">归属连接 + 社会地位 + 公平正义</div>
+                    </div>
+                </div>
+                
+                <div class="legend-item">
+                    <div class="legend-color outer"></div>
+                    <div class="legend-content">
+                        <div class="legend-name">新皮质层（认知意义）</div>
+                        <div class="legend-desc">超越当下的抽象思维和符号操作</div>
+                        <div class="legend-needs">自主控制 + 意义超越</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="insight">
+            有趣的是，越高层的需求，越容易被低层需求劫持。<br>
+            为了理想而奋斗的人，可能因一句轻视的话（地位威胁）而愤怒离场。<br>
+            追求自由的灵魂，可能因经济压力（生存威胁）而妥协投降。<br>
+        </div>
+    </div>
+</body>
+</html>

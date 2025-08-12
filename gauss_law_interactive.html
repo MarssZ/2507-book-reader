@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高斯定律交互式探索：∇·D = ρv</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 20px;
+        }
+        
+        .canvas-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        #fieldCanvas {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            cursor: crosshair;
+            background: #001122;
+        }
+        
+        .controls {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .control-group {
+            margin-bottom: 25px;
+        }
+        
+        .control-group h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .slider-container {
+            margin-bottom: 15px;
+        }
+        
+        .slider-container label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #FFD700;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .value-display {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8em;
+        }
+        
+        .info-panel {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .info-panel h4 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+        
+        .experiment-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85em;
+        }
+        
+        .tab.active {
+            background: #FFD700;
+            color: #001122;
+            font-weight: bold;
+        }
+        
+        .reset-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #FF6B6B, #FF8E8E);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .reset-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ 高斯定律交互实验室 ⚡</h1>
+            <p>探索 ∇·D = ρv 的奥秘：电场如何从电荷"散开"</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="fieldCanvas" width="800" height="600"></canvas>
+            </div>
+            
+            <div class="controls">
+                <div class="experiment-tabs">
+                    <div class="tab active" onclick="setExperiment(0)">单电荷</div>
+                    <div class="tab" onclick="setExperiment(1)">双电荷</div>
+                    <div class="tab" onclick="setExperiment(2)">多电荷</div>
+                    <div class="tab" onclick="setExperiment(3)">自定义</div>
+                </div>
+                
+                <div class="control-group">
+                    <h3>🎯 电荷控制</h3>
+                    <div class="slider-container">
+                        <label>电荷1强度: <span class="value-display" id="charge1Value">5.0</span></label>
+                        <input type="range" id="charge1" min="-10" max="10" step="0.1" value="5" oninput="updateSystem()">
+                    </div>
+                    <div class="slider-container">
+                        <label>电荷1 X位置: <span class="value-display" id="x1Value">200</span></label>
+                        <input type="range" id="x1" min="50" max="750" step="5" value="200" oninput="updateSystem()">
+                    </div>
+                    <div class="slider-container">
+                        <label>电荷1 Y位置: <span class="value-display" id="y1Value">300</span></label>
+                        <input type="range" id="y1" min="50" max="550" step="5" value="300" oninput="updateSystem()">
+                    </div>
+                    
+                    <div id="charge2Controls" style="display:none;">
+                        <div class="slider-container">
+                            <label>电荷2强度: <span class="value-display" id="charge2Value">-5.0</span></label>
+                            <input type="range" id="charge2" min="-10" max="10" step="0.1" value="-5" oninput="updateSystem()">
+                        </div>
+                        <div class="slider-container">
+                            <label>电荷2 X位置: <span class="value-display" id="x2Value">600</span></label>
+                            <input type="range" id="x2" min="50" max="750" step="5" value="600" oninput="updateSystem()">
+                        </div>
+                        <div class="slider-container">
+                            <label>电荷2 Y位置: <span class="value-display" id="y2Value">300</span></label>
+                            <input type="range" id="y2" min="50" max="550" step="5" value="300" oninput="updateSystem()">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3>🔍 可视化选项</h3>
+                    <div class="slider-container">
+                        <label>电场向量密度: <span class="value-display" id="densityValue">20</span></label>
+                        <input type="range" id="fieldDensity" min="10" max="40" step="2" value="20" oninput="updateSystem()">
+                    </div>
+                    <div class="slider-container">
+                        <label>向量比例: <span class="value-display" id="scaleValue">5</span></label>
+                        <input type="range" id="fieldScale" min="1" max="10" step="0.5" value="5" oninput="updateSystem()">
+                    </div>
+                    <div class="slider-container">
+                        <label>散度敏感度: <span class="value-display" id="divSensitivityValue">100</span></label>
+                        <input type="range" id="divSensitivity" min="50" max="300" step="10" value="100" oninput="updateSystem()">
+                    </div>
+                </div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FF4444;"></div>
+                        <span>散度 > 0</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #4444FF;"></div>
+                        <span>散度 < 0</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FFFF44;"></div>
+                        <span>正电荷</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #44FFFF;"></div>
+                        <span>负电荷</span>
+                    </div>
+                </div>
+                
+                <div class="info-panel">
+                    <h4>📊 实时数据</h4>
+                    <p>点击位置: <span id="clickPos">(未选择)</span></p>
+                    <p>散度 ∇·D: <span id="divergence">0.0000</span></p>
+                    <p>电荷密度 ρ: <span id="chargeDensity">0.0000</span></p>
+                    <p>验证: <span id="verification">-</span></p>
+                </div>
+                
+                <div class="info-panel">
+                    <h4>⚙️ 电荷密度计算模式</h4>
+                    <div style="margin: 10px 0;">
+                        <label style="display: block; margin-bottom: 8px;">
+                            <input type="radio" name="densityMode" value="realistic" checked onchange="updateSystem()"> 
+                            真实模式（接近δ函数）
+                        </label>
+                        <label style="display: block;">
+                            <input type="radio" name="densityMode" value="smoothed" onchange="updateSystem()"> 
+                            平滑模式（人工调节匹配）
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="info-panel">
+                    <h4>🔬 理论 vs 数值</h4>
+                    <p style="font-size: 0.85em; line-height: 1.4;">
+                        <strong>理论：</strong>点电荷 ρ = q×δ(r)，只在电荷处非零<br>
+                        <strong>数值困境：</strong>δ函数 = ∞，计算机无法处理<br>
+                        <strong>观察：</strong>切换模式体验不同近似方法！
+                    </p>
+                </div>
+                
+                <button class="reset-btn" onclick="resetSystem()">🔄 重置实验</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const canvas = document.getElementById('fieldCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let charges = [];
+        let currentExperiment = 0;
+        let clickedPoint = null;
+        
+        // 初始化实验
+        function setExperiment(exp) {
+            currentExperiment = exp;
+            document.querySelectorAll('.tab').forEach((tab, i) => {
+                tab.classList.toggle('active', i === exp);
+            });
+            
+            const charge2Controls = document.getElementById('charge2Controls');
+            
+            switch(exp) {
+                case 0: // 单电荷
+                    charge2Controls.style.display = 'none';
+                    charges = [{x: 400, y: 300, q: 5}];
+                    break;
+                case 1: // 双电荷
+                    charge2Controls.style.display = 'block';
+                    charges = [
+                        {x: 300, y: 300, q: 5},
+                        {x: 500, y: 300, q: -5}
+                    ];
+                    break;
+                case 2: // 多电荷
+                    charge2Controls.style.display = 'none';
+                    charges = [
+                        {x: 200, y: 200, q: 3},
+                        {x: 600, y: 200, q: -3},
+                        {x: 400, y: 400, q: 4},
+                        {x: 300, y: 350, q: -2}
+                    ];
+                    break;
+                case 3: // 自定义
+                    charge2Controls.style.display = 'block';
+                    charges = [
+                        {x: 200, y: 300, q: 5},
+                        {x: 600, y: 300, q: -5}
+                    ];
+                    break;
+            }
+            updateSystem();
+        }
+        
+        function updateSystem() {
+            // 更新电荷参数
+            if (charges.length >= 1) {
+                charges[0].q = parseFloat(document.getElementById('charge1').value);
+                charges[0].x = parseFloat(document.getElementById('x1').value);
+                charges[0].y = parseFloat(document.getElementById('y1').value);
+                
+                document.getElementById('charge1Value').textContent = charges[0].q.toFixed(1);
+                document.getElementById('x1Value').textContent = charges[0].x.toFixed(0);
+                document.getElementById('y1Value').textContent = charges[0].y.toFixed(0);
+            }
+            
+            if (charges.length >= 2 && currentExperiment !== 2) {
+                charges[1].q = parseFloat(document.getElementById('charge2').value);
+                charges[1].x = parseFloat(document.getElementById('x2').value);
+                charges[1].y = parseFloat(document.getElementById('y2').value);
+                
+                document.getElementById('charge2Value').textContent = charges[1].q.toFixed(1);
+                document.getElementById('x2Value').textContent = charges[1].x.toFixed(0);
+                document.getElementById('y2Value').textContent = charges[1].y.toFixed(0);
+            }
+            
+            // 更新显示参数
+            document.getElementById('densityValue').textContent = document.getElementById('fieldDensity').value;
+            document.getElementById('scaleValue').textContent = document.getElementById('fieldScale').value;
+            document.getElementById('divSensitivityValue').textContent = document.getElementById('divSensitivity').value;
+            
+            drawField();
+            
+            if (clickedPoint) {
+                updatePointInfo(clickedPoint.x, clickedPoint.y);
+            }
+        }
+        
+        function drawField() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const density = parseInt(document.getElementById('fieldDensity').value);
+            const scale = parseFloat(document.getElementById('fieldScale').value);
+            
+            // 绘制散度背景
+            drawDivergenceField(density);
+            
+            // 绘制电场向量
+            drawFieldVectors(density, scale);
+            
+            // 绘制电荷
+            drawCharges();
+            
+            // 绘制点击点
+            if (clickedPoint) {
+                ctx.beginPath();
+                ctx.arc(clickedPoint.x, clickedPoint.y, 8);
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.fillStyle = '#FF0000';
+                ctx.fill();
+            }
+        }
+        
+        function drawDivergenceField(density) {
+            // 使用更直接的方法绘制散度场
+            const step = 6; // 密集的采样
+            const sensitivity = parseFloat(document.getElementById('divSensitivity').value);
+            
+            for (let x = step; x < canvas.width - step; x += step) {
+                for (let y = step; y < canvas.height - step; y += step) {
+                    const div = calculateDivergence(x, y);
+                    const intensity = Math.min(Math.abs(div) * sensitivity / 100, 1);
+                    
+                    if (Math.abs(div) > 0.002) { // 降低阈值，显示更多细节
+                        const alpha = Math.min(intensity * 0.4, 0.8); // 提高透明度上限
+                        ctx.fillStyle = div > 0 
+                            ? `rgba(255, 0, 0, ${alpha})` 
+                            : `rgba(0, 0, 255, ${alpha})`;
+                        
+                        ctx.fillRect(x - step/2, y - step/2, step, step);
+                    }
+                }
+            }
+        }
+        
+        function drawFieldVectors(density, scale) {
+            const step = Math.max(10, 800 / density);
+            
+            for (let x = step; x < canvas.width - step; x += step) {
+                for (let y = step; y < canvas.height - step; y += step) {
+                    const field = calculateElectricField(x, y);
+                    const magnitude = Math.sqrt(field.x * field.x + field.y * field.y);
+                    
+                    if (magnitude > 0.01) {
+                        const normalizedX = (field.x / magnitude) * scale * 3;
+                        const normalizedY = (field.y / magnitude) * scale * 3;
+                        
+                        // 箭头颜色基于强度
+                        const intensity = Math.min(magnitude * 20, 255);
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${Math.min(intensity / 255 * 0.8 + 0.2, 1)})`;
+                        ctx.lineWidth = 1.5;
+                        
+                        // 绘制箭头
+                        drawArrow(x, y, x + normalizedX, y + normalizedY);
+                    }
+                }
+            }
+        }
+        
+        function drawArrow(fromX, fromY, toX, toY) {
+            const headLength = 4;
+            const dx = toX - fromX;
+            const dy = toY - fromY;
+            const angle = Math.atan2(dy, dx);
+            
+            // 主线
+            ctx.beginPath();
+            ctx.moveTo(fromX, fromY);
+            ctx.lineTo(toX, toY);
+            ctx.stroke();
+            
+            // 箭头头部
+            ctx.beginPath();
+            ctx.moveTo(toX, toY);
+            ctx.lineTo(toX - headLength * Math.cos(angle - Math.PI / 6), 
+                      toY - headLength * Math.sin(angle - Math.PI / 6));
+            ctx.moveTo(toX, toY);
+            ctx.lineTo(toX - headLength * Math.cos(angle + Math.PI / 6), 
+                      toY - headLength * Math.sin(angle + Math.PI / 6));
+            ctx.stroke();
+        }
+        
+        function drawCharges() {
+            charges.forEach(charge => {
+                const radius = Math.min(Math.abs(charge.q) * 3 + 5, 25);
+                
+                ctx.beginPath();
+                ctx.arc(charge.x, charge.y, radius);
+                ctx.fillStyle = charge.q > 0 ? '#FFFF00' : '#00FFFF';
+                ctx.fill();
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // 电荷标签
+                ctx.fillStyle = '#000000';
+                ctx.font = 'bold 14px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(charge.q > 0 ? '+' : '-', charge.x, charge.y + 5);
+                
+                // 数值标签
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '12px Arial';
+                ctx.fillText(Math.abs(charge.q).toFixed(1), charge.x, charge.y + 35);
+            });
+        }
+        
+        function calculateElectricField(x, y) {
+            let fieldX = 0, fieldY = 0;
+            
+            charges.forEach(charge => {
+                const dx = x - charge.x;
+                const dy = y - charge.y;
+                const r2 = dx * dx + dy * dy;
+                const r = Math.sqrt(r2);
+                
+                if (r > 5) { // 避免奇点
+                    const k = charge.q / (r2 * r) * 1000; // 库仑常数比例
+                    fieldX += k * dx;
+                    fieldY += k * dy;
+                }
+            });
+            
+            return {x: fieldX, y: fieldY};
+        }
+        
+        function calculateDivergence(x, y) {
+            const delta = 3; // 稍微增大步长提高稳定性
+            
+            // 计算四个方向的电场
+            const fieldRight = calculateElectricField(x + delta, y);
+            const fieldLeft = calculateElectricField(x - delta, y);
+            const fieldUp = calculateElectricField(x, y - delta);
+            const fieldDown = calculateElectricField(x, y + delta);
+            
+            // 数值微分计算散度 ∇·E = ∂Ex/∂x + ∂Ey/∂y
+            const dEx_dx = (fieldRight.x - fieldLeft.x) / (2 * delta);
+            const dEy_dy = (fieldDown.y - fieldUp.y) / (2 * delta);
+            
+            return dEx_dx + dEy_dy;
+        }
+        
+        function calculateChargeDensity(x, y) {
+            // 【诚实版本】：展示真正的点电荷密度特性
+            let density = 0;
+            charges.forEach(charge => {
+                const dx = x - charge.x;
+                const dy = y - charge.y;
+                const r = Math.sqrt(dx * dx + dy * dy);
+                
+                // 方法1：真实的点电荷（接近δ函数）
+                if (r < 2) { // 极小半径
+                    density += charge.q * 100; // 在电荷处"很大"
+                } else if (r < 8) {
+                    // 方法2：渐变过渡（更平滑，但不够物理）
+                    const falloff = Math.exp(-(r-2)*(r-2)/8);
+                    density += charge.q * falloff * 5;
+                }
+                // 其他地方密度 = 0（符合物理）
+            });
+            return density;
+        }
+        
+        function calculateSmoothedChargeDensity(x, y) {
+            // 【平滑版本】：为了数值匹配而妥协的版本
+            let density = 0;
+            charges.forEach(charge => {
+                const dx = x - charge.x;
+                const dy = y - charge.y;
+                const r2 = dx * dx + dy * dy;
+                
+                if (r2 < 225) { // 15像素半径
+                    const sigma = 5;
+                    const gaussian = Math.exp(-r2 / (2 * sigma * sigma));
+                    density += charge.q * gaussian * 0.01; // "调节"系数
+                }
+            });
+            return density;
+        }
+        
+        function updatePointInfo(x, y) {
+            const divergence = calculateDivergence(x, y);
+            
+            // 根据选择的模式计算电荷密度
+            const densityMode = document.querySelector('input[name="densityMode"]:checked').value;
+            const chargeDensity = densityMode === 'realistic' 
+                ? calculateChargeDensity(x, y) 
+                : calculateSmoothedChargeDensity(x, y);
+            
+            document.getElementById('clickPos').textContent = `(${x.toFixed(0)}, ${y.toFixed(0)})`;
+            document.getElementById('divergence').textContent = divergence.toFixed(4);
+            document.getElementById('chargeDensity').textContent = chargeDensity.toFixed(4);
+            
+            // 更智能的验证逻辑
+            let isValid = false;
+            let matchQuality = '';
+            
+            const maxValue = Math.max(Math.abs(divergence), Math.abs(chargeDensity));
+            const diff = Math.abs(divergence - chargeDensity);
+            
+            if (maxValue < 0.005) {
+                // 都很小，认为都是0附近
+                isValid = true;
+                matchQuality = '✅ 完美 (零场区域)';
+            } else {
+                // 计算相对误差
+                const relativeError = diff / maxValue;
+                if (relativeError < 0.3) {
+                    isValid = true;
+                    matchQuality = '✅ 很好';
+                } else if (relativeError < 0.6) {
+                    isValid = true;
+                    matchQuality = '✅ 可接受';
+                } else {
+                    isValid = false;
+                    matchQuality = `❌ 误差 ${(relativeError * 100).toFixed(0)}%`;
+                }
+            }
+            
+            document.getElementById('verification').textContent = matchQuality;
+            document.getElementById('verification').style.color = isValid ? '#4CAF50' : '#FF5722';
+        }
+        
+        function resetSystem() {
+            clickedPoint = null;
+            document.getElementById('clickPos').textContent = '(未选择)';
+            document.getElementById('divergence').textContent = '0.00';
+            document.getElementById('chargeDensity').textContent = '0.00';
+            document.getElementById('verification').textContent = '-';
+            
+            setExperiment(0);
+        }
+        
+        // 事件监听器
+        canvas.addEventListener('click', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            clickedPoint = {x, y};
+            updatePointInfo(x, y);
+            drawField();
+        });
+        
+        // 初始化
+        setExperiment(0);
+    </script>
+</body>
+</html>

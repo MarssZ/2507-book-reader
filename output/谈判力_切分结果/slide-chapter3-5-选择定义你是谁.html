@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态平衡 - 人性七大原力</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: white;
+            color: #2C3E50;
+            overflow: hidden;
+        }
+        
+        .slide {
+            width: 1000px;
+            height: 562px;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .title {
+            font-size: 40px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2C3E50;
+            line-height: 1.2;
+        }
+        
+        .content-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex: 1;
+            gap: 40px;
+        }
+        
+        .central-system {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .person-center {
+            width: 80px;
+            height: 80px;
+            background: #2C3E50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .need {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .need1 { background: #E74C3C; top: -80px; left: 50%; transform: translateX(-50%); }
+        .need2 { background: #3498DB; top: -40px; right: 80px; }
+        .need3 { background: #27AE60; bottom: -40px; right: 80px; }
+        .need4 { background: #9B59B6; bottom: -80px; left: 50%; transform: translateX(-50%); }
+        .need5 { background: #F39C12; bottom: -40px; left: 80px; }
+        .need6 { background: #E67E22; top: -40px; left: 80px; }
+        .need7 { background: #8E44AD; top: -120px; left: 50%; transform: translateX(-50%); }
+        
+        .spring {
+            position: absolute;
+            stroke: #BDC3C7;
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 3,3;
+        }
+        
+        .choices-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .choice {
+            background: #F8F9FA;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #E67E22;
+        }
+        
+        .choice-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2C3E50;
+            margin-bottom: 8px;
+        }
+        
+        .choice-desc {
+            font-size: 14px;
+            color: #34495E;
+            line-height: 1.4;
+        }
+        
+        .gain {
+            color: #27AE60;
+            font-weight: bold;
+        }
+        
+        .loss {
+            color: #E74C3C;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="title">
+            每个选择都在定义你是谁
+        </div>
+        
+        <div class="content-container">
+            <div class="central-system">
+                <svg width="300" height="300" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                    <!-- 弹簧连接线 -->
+                    <path d="M 150 40 Q 150 100 150 150" class="spring"/>
+                    <path d="M 240 110 Q 200 130 150 150" class="spring"/>
+                    <path d="M 240 190 Q 200 170 150 150" class="spring"/>
+                    <path d="M 150 260 Q 150 200 150 150" class="spring"/>
+                    <path d="M 60 190 Q 100 170 150 150" class="spring"/>
+                    <path d="M 60 110 Q 100 130 150 150" class="spring"/>
+                    <path d="M 150 20 Q 150 80 150 150" class="spring"/>
+                </svg>
+                
+                <div class="person-center">🧠</div>
+                
+                <div class="need need1">生存<br>安全</div>
+                <div class="need need2">社会<br>地位</div>
+                <div class="need need3">确定<br>预期</div>
+                <div class="need need4">公平<br>正义</div>
+                <div class="need need5">归属<br>连接</div>
+                <div class="need need6">自主<br>控制</div>
+                <div class="need need7">意义<br>超越</div>
+            </div>
+            
+            <div class="choices-section">
+                <div class="choice">
+                    <div class="choice-title">💼 为了家庭放弃理想</div>
+                    <div class="choice-desc">
+                        获得：<span class="gain">归属感 + 经济安全</span><br>
+                        失去：<span class="loss">意义追求 + 自主选择</span>
+                    </div>
+                </div>
+                
+                <div class="choice">
+                    <div class="choice-title">🌍 为了自由承受孤独</div>
+                    <div class="choice-desc">
+                        获得：<span class="gain">自主控制 + 意义实现</span><br>
+                        失去：<span class="loss">归属温暖 + 社会认同</span>
+                    </div>
+                </div>
+                
+                <div class="choice">
+                    <div class="choice-title">⚖️ 为了正义牺牲安全</div>
+                    <div class="choice-desc">
+                        获得：<span class="gain">道德完整 + 精神升华</span><br>
+                        失去：<span class="loss">生存保障 + 确定未来</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圆锥曲线与PDE分类的可视化</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .curve-section {
+            margin: 40px 0;
+            padding: 25px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            border-left: 5px solid;
+        }
+        .ellipse-section { border-color: #ff6b6b; }
+        .parabola-section { border-color: #4ecdc4; }
+        .hyperbola-section { border-color: #45b7d1; }
+        
+        .curve-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .curve-icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+        .curve-title {
+            font-size: 1.8em;
+            margin: 0;
+        }
+        .math-condition {
+            background: rgba(0,0,0,0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2em;
+            margin-left: auto;
+        }
+        
+        canvas {
+            background: rgba(255,255,255,0.9);
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .description {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+        
+        .physics-meaning {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 3px solid gold;
+        }
+        
+        .interactive-controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 圆锥曲线与偏微分方程分类</h1>
+        
+        <div class="interactive-controls">
+            <button onclick="animateAll()">🎬 动画演示</button>
+            <button onclick="resetAll()">🔄 重新开始</button>
+        </div>
+        
+        <!-- 椭圆型 -->
+        <div class="curve-section ellipse-section">
+            <div class="curve-header">
+                <span class="curve-icon">🥚</span>
+                <h2 class="curve-title">椭圆型 (Elliptic)</h2>
+                <div class="math-condition">b² - 4ac < 0</div>
+            </div>
+            <canvas id="ellipseCanvas" width="800" height="300"></canvas>
+            <div class="description">
+                <strong>特征：</strong>封闭曲线，所有点相互关联<br>
+                <strong>物理意义：</strong>静态平衡，信息瞬间传遍整个区域<br>
+                <strong>典型例子：</strong>静电场分布、稳态热传导
+            </div>
+            <div class="physics-meaning">
+                💡 <strong>物理直觉：</strong>像一个湖面，任何一点的扰动都会瞬间影响整个水面的平衡状态
+            </div>
+        </div>
+        
+        <!-- 抛物型 -->
+        <div class="curve-section parabola-section">
+            <div class="curve-header">
+                <span class="curve-icon">🌙</span>
+                <h2 class="curve-title">抛物型 (Parabolic)</h2>
+                <div class="math-condition">b² - 4ac = 0</div>
+            </div>
+            <canvas id="parabolaCanvas" width="800" height="300"></canvas>
+            <div class="description">
+                <strong>特征：</strong>开放曲线，有明确的方向性<br>
+                <strong>物理意义：</strong>扩散过程，信息单向从过去流向未来<br>
+                <strong>典型例子：</strong>热传导、化学扩散
+            </div>
+            <div class="physics-meaning">
+                💡 <strong>物理直觉：</strong>像墨滴在水中扩散，过程不可逆转，只能向前发展
+            </div>
+        </div>
+        
+        <!-- 双曲型 -->
+        <div class="curve-section hyperbola-section">
+            <div class="curve-header">
+                <span class="curve-icon">⚡</span>
+                <h2 class="curve-title">双曲型 (Hyperbolic)</h2>
+                <div class="math-condition">b² - 4ac > 0</div>
+            </div>
+            <canvas id="hyperbolaCanvas" width="800" height="300"></canvas>
+            <div class="description">
+                <strong>特征：</strong>两个分支，信息传播有有限速度<br>
+                <strong>物理意义：</strong>波动现象，遵循因果律和光速限制<br>
+                <strong>典型例子：</strong>电磁波、声波、地震波
+            </div>
+            <div class="physics-meaning">
+                💡 <strong>物理直觉：</strong>像声波传播，信息以有限速度扩散，远处的点不会立即感受到变化
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 绘制椭圆
+        function drawEllipse() {
+            const canvas = document.getElementById('ellipseCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const a = 150; // 长半轴
+            const b = 80;  // 短半轴
+            
+            // 绘制椭圆
+            ctx.beginPath();
+            ctx.ellipse(centerX, centerY, a, b, 0, 0, 2 * Math.PI);
+            ctx.strokeStyle = '#ff6b6b';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            
+            // 填充
+            ctx.fillStyle = 'rgba(255, 107, 107, 0.2)';
+            ctx.fill();
+            
+            // 绘制焦点
+            const c = Math.sqrt(a*a - b*b);
+            ctx.fillStyle = '#ff6b6b';
+            ctx.beginPath();
+            ctx.arc(centerX - c, centerY, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(centerX + c, centerY, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // 标签
+            ctx.fillStyle = '#333';
+            ctx.font = '16px Microsoft YaHei';
+            ctx.fillText('F₁', centerX - c - 15, centerY - 15);
+            ctx.fillText('F₂', centerX + c + 10, centerY - 15);
+            ctx.fillText('封闭曲线：信息瞬间传遍整个区域', 50, 50);
+            
+            // 绘制一些点和连线来展示"全局关联"
+            drawConnectedPoints(ctx, centerX, centerY, a, b, '#ff6b6b');
+        }
+        
+        // 绘制抛物线
+        function drawParabola() {
+            const canvas = document.getElementById('parabolaCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height - 50;
+            
+            // 绘制抛物线
+            ctx.beginPath();
+            ctx.strokeStyle = '#4ecdc4';
+            ctx.lineWidth = 4;
+            
+            for (let x = -200; x <= 200; x += 2) {
+                const y = -x * x / 200; // y = -x²/200
+                ctx.lineTo(centerX + x, centerY + y);
+            }
+            ctx.stroke();
+            
+            // 绘制焦点
+            ctx.fillStyle = '#4ecdc4';
+            ctx.beginPath();
+            ctx.arc(centerX, centerY - 50, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // 绘制方向箭头表示时间流向
+            drawTimeArrows(ctx, centerX, centerY);
+            
+            // 标签
+            ctx.fillStyle = '#333';
+            ctx.font = '16px Microsoft YaHei';
+            ctx.fillText('F', centerX + 10, centerY - 45);
+            ctx.fillText('单向传播：过去 → 现在 → 未来', 50, 50);
+        }
+        
+        // 绘制双曲线
+        function drawHyperbola() {
+            const canvas = document.getElementById('hyperbolaCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const a = 80;
+            const b = 60;
+            
+            // 绘制双曲线的两个分支
+            ctx.strokeStyle = '#45b7d1';
+            ctx.lineWidth = 4;
+            
+            // 右分支
+            ctx.beginPath();
+            for (let x = a; x <= 250; x += 2) {
+                const y1 = b * Math.sqrt((x*x)/(a*a) - 1);
+                const y2 = -y1;
+                if (x === a) {
+                    ctx.moveTo(centerX + x, centerY + y1);
+                } else {
+                    ctx.lineTo(centerX + x, centerY + y1);
+                }
+            }
+            for (let x = 250; x >= a; x -= 2) {
+                const y2 = -b * Math.sqrt((x*x)/(a*a) - 1);
+                ctx.lineTo(centerX + x, centerY + y2);
+            }
+            ctx.stroke();
+            
+            // 左分支
+            ctx.beginPath();
+            for (let x = a; x <= 250; x += 2) {
+                const y1 = b * Math.sqrt((x*x)/(a*a) - 1);
+                const y2 = -y1;
+                if (x === a) {
+                    ctx.moveTo(centerX - x, centerY + y1);
+                } else {
+                    ctx.lineTo(centerX - x, centerY + y1);
+                }
+            }
+            for (let x = 250; x >= a; x -= 2) {
+                const y2 = -b * Math.sqrt((x*x)/(a*a) - 1);
+                ctx.lineTo(centerX - x, centerY + y2);
+            }
+            ctx.stroke();
+            
+            // 绘制焦点
+            const c = Math.sqrt(a*a + b*b);
+            ctx.fillStyle = '#45b7d1';
+            ctx.beginPath();
+            ctx.arc(centerX - c, centerY, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(centerX + c, centerY, 6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // 绘制渐近线
+            ctx.strokeStyle = 'rgba(69, 183, 209, 0.3)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([10, 5]);
+            const slope = b / a;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY - slope * centerX);
+            ctx.lineTo(canvas.width, centerY + slope * (canvas.width - centerX));
+            ctx.moveTo(0, centerY + slope * centerX);
+            ctx.lineTo(canvas.width, centerY - slope * (canvas.width - centerX));
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // 波动传播动画
+            drawWaveAnimation(ctx, centerX, centerY);
+            
+            // 标签
+            ctx.fillStyle = '#333';
+            ctx.font = '16px Microsoft YaHei';
+            ctx.fillText('F₁', centerX - c - 15, centerY - 15);
+            ctx.fillText('F₂', centerX + c + 10, centerY - 15);
+            ctx.fillText('双向传播：信息以有限速度扩散', 50, 50);
+        }
+        
+        // 辅助函数：绘制连接点（椭圆的全局关联）
+        function drawConnectedPoints(ctx, centerX, centerY, a, b, color) {
+            const points = [];
+            for (let i = 0; i < 8; i++) {
+                const angle = (i / 8) * 2 * Math.PI;
+                const x = centerX + a * Math.cos(angle) * 0.8;
+                const y = centerY + b * Math.sin(angle) * 0.8;
+                points.push({x, y});
+            }
+            
+            // 绘制点
+            ctx.fillStyle = color;
+            points.forEach(point => {
+                ctx.beginPath();
+                ctx.arc(point.x, point.y, 4, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+            
+            // 绘制连线（表示全局关联）
+            ctx.strokeStyle = `rgba(255, 107, 107, 0.3)`;
+            ctx.lineWidth = 1;
+            for (let i = 0; i < points.length; i++) {
+                for (let j = i + 1; j < points.length; j++) {
+                    ctx.beginPath();
+                    ctx.moveTo(points[i].x, points[i].y);
+                    ctx.lineTo(points[j].x, points[j].y);
+                    ctx.stroke();
+                }
+            }
+        }
+        
+        // 辅助函数：绘制时间箭头（抛物线的时间方向性）
+        function drawTimeArrows(ctx, centerX, centerY) {
+            ctx.strokeStyle = 'rgba(78, 205, 196, 0.7)';
+            ctx.lineWidth = 2;
+            
+            for (let i = 0; i < 5; i++) {
+                const x = centerX - 150 + i * 75;
+                const y = centerY - 100;
+                
+                // 箭头主体
+                ctx.beginPath();
+                ctx.moveTo(x - 20, y);
+                ctx.lineTo(x + 20, y);
+                ctx.stroke();
+                
+                // 箭头头部
+                ctx.beginPath();
+                ctx.moveTo(x + 20, y);
+                ctx.lineTo(x + 15, y - 5);
+                ctx.moveTo(x + 20, y);
+                ctx.lineTo(x + 15, y + 5);
+                ctx.stroke();
+            }
+            
+            ctx.fillStyle = 'rgba(78, 205, 196, 0.8)';
+            ctx.font = '14px Microsoft YaHei';
+            ctx.fillText('时间方向', centerX - 30, centerY - 110);
+        }
+        
+        // 辅助函数：绘制波动动画（双曲线的波传播）
+        function drawWaveAnimation(ctx, centerX, centerY) {
+            const time = Date.now() * 0.005;
+            
+            // 绘制同心圆表示波的传播
+            for (let i = 1; i <= 3; i++) {
+                const radius = (Math.sin(time - i * 0.5) + 1) * 30 + i * 20;
+                ctx.strokeStyle = `rgba(69, 183, 209, ${0.5 - i * 0.1})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                ctx.stroke();
+            }
+        }
+        
+        // 动画函数
+        let animationId;
+        function animateAll() {
+            function animate() {
+                drawEllipse();
+                drawParabola();
+                drawHyperbola();
+                animationId = requestAnimationFrame(animate);
+            }
+            animate();
+        }
+        
+        function resetAll() {
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+            }
+            drawEllipse();
+            drawParabola();
+            drawHyperbola();
+        }
+        
+        // 初始化
+        window.onload = function() {
+            drawEllipse();
+            drawParabola();
+            drawHyperbola();
+        };
+    </script>
+</body>
+</html>

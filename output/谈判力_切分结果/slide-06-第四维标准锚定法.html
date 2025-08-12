@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第四维：标准锚定法</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: white;
+            color: #333;
+        }
+        .slide {
+            width: 1000px;
+            height: 562.5px;
+            margin: 0 auto;
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+        .slide-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2E5BBA;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .balance-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+        }
+        .balance-diagram {
+            position: relative;
+            width: 600px;
+            height: 300px;
+        }
+        .scale-base {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 80px;
+            background: #666;
+            border-radius: 10px;
+        }
+        .scale-beam {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 8px;
+            background: #444;
+            border-radius: 4px;
+        }
+        .scale-fulcrum {
+            position: absolute;
+            bottom: 115px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 20px solid #666;
+        }
+        .left-pan {
+            position: absolute;
+            bottom: 140px;
+            left: 80px;
+            width: 120px;
+            height: 80px;
+            background: linear-gradient(135deg, #FFE6E6, #FFD1D1);
+            border: 3px solid #E74C3C;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .right-pan {
+            position: absolute;
+            bottom: 140px;
+            right: 80px;
+            width: 120px;
+            height: 80px;
+            background: linear-gradient(135deg, #E6F3FF, #CCE7FF);
+            border: 3px solid #2E5BBA;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .pan-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .pan-content {
+            font-size: 12px;
+            line-height: 1.2;
+        }
+        .left-title { color: #E74C3C; }
+        .right-title { color: #2E5BBA; }
+        .balance-result {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .standards-list {
+            position: absolute;
+            right: 10px;
+            top: 20px;
+            background: #F5F5F5;
+            padding: 15px;
+            border-radius: 10px;
+            width: 140px;
+        }
+        .standards-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2E5BBA;
+            margin-bottom: 10px;
+        }
+        .standard-item {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+            padding-left: 10px;
+            position: relative;
+        }
+        .standard-item::before {
+            content: "•";
+            color: #2E5BBA;
+            position: absolute;
+            left: 0;
+        }
+        .wisdom-box {
+            background: #E8F5E8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .golden-quote {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        .sub-quote {
+            font-size: 18px;
+            color: #388E3C;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <h1 class="slide-title">⚖️ 第四维：标准锚定法</h1>
+        
+        <div class="balance-container">
+            <div class="balance-diagram">
+                <!-- 天平基座 -->
+                <div class="scale-base"></div>
+                <div class="scale-fulcrum"></div>
+                <div class="scale-beam"></div>
+                
+                <!-- 左侧托盘：主观意愿 -->
+                <div class="left-pan">
+                    <div class="pan-title left-title">主观意愿</div>
+                    <div class="pan-content">
+                        你的想法<br>
+                        我的想法<br>
+                        <small>↓</small><br>
+                        意志较量
+                    </div>
+                </div>
+                
+                <!-- 右侧托盘：客观标准 -->
+                <div class="right-pan">
+                    <div class="pan-title right-title">客观标准</div>
+                    <div class="pan-content">
+                        市场价格<br>
+                        专家评估<br>
+                        成交记录<br>
+                        <small>↓</small>
+                    </div>
+                </div>
+                
+                <!-- 平衡结果 -->
+                <div class="balance-result">公平结果</div>
+                
+                <!-- 客观标准列表 -->
+                <div class="standards-list">
+                    <div class="standards-title">客观标准参考</div>
+                    <div class="standard-item">市场价值</div>
+                    <div class="standard-item">专家意见</div>
+                    <div class="standard-item">历史惯例</div>
+                    <div class="standard-item">法律评判</div>
+                    <div class="standard-item">同类成交</div>
+                </div>
+                
+                <!-- 连接线显示平衡 -->
+                <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+                    <line x1="200" y1="150" x2="200" y2="170" stroke="#E74C3C" stroke-width="2"/>
+                    <line x1="400" y1="150" x2="400" y2="170" stroke="#2E5BBA" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="wisdom-box">
+            <div class="golden-quote">"让事实说话，而不是让嗓门说话"</div>
+            <div class="sub-quote">
+                当争议激烈时，不要比拼意志力，要寻找客观标准
+            </div>
+        </div>
+    </div>
+</body>
+</html>

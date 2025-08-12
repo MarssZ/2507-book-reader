@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第三维：选择创造术</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: white;
+            color: #333;
+        }
+        .slide {
+            width: 1000px;
+            height: 562.5px;
+            margin: 0 auto;
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+        .slide-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2E5BBA;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .thinking-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex: 1;
+        }
+        .thinking-box {
+            width: 40%;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .traditional-thinking {
+            background: linear-gradient(135deg, #FFE6E6, #FFF0F0);
+            border: 3px solid #E74C3C;
+        }
+        .creative-thinking {
+            background: linear-gradient(135deg, #E8F5E8, #F0FFF0);
+            border: 3px solid #4CAF50;
+        }
+        .thinking-header {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .traditional-header {
+            color: #E74C3C;
+        }
+        .creative-header {
+            color: #4CAF50;
+        }
+        .transform-arrow {
+            width: 15%;
+            text-align: center;
+            font-size: 48px;
+            color: #FF6B35;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .option-bubble {
+            background: #4CAF50;
+            color: white;
+            padding: 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .wisdom-box {
+            background: #E3F2FD;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .wisdom-quote {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1976D2;
+            margin-bottom: 15px;
+        }
+        .challenge {
+            background: #FFF8E1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 18px;
+            color: #F57C00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <h1 class="slide-title">💡 第三维：选择创造术</h1>
+        
+        <div class="thinking-container">
+            <div class="thinking-box traditional-thinking">
+                <div class="thinking-header traditional-header">传统思维：A或B</div>
+                <svg width="200" height="150" viewBox="0 0 200 150">
+                    <!-- 两个对立选择 -->
+                    <circle cx="60" cy="75" r="35" fill="#E74C3C" opacity="0.8"/>
+                    <text x="60" y="82" font-size="16" fill="white" text-anchor="middle" font-weight="bold">75¥</text>
+                    
+                    <text x="100" y="82" font-size="24" text-anchor="middle" font-weight="bold">OR</text>
+                    
+                    <circle cx="140" cy="75" r="35" fill="#E74C3C" opacity="0.8"/>
+                    <text x="140" y="82" font-size="16" fill="white" text-anchor="middle" font-weight="bold">15¥</text>
+                    
+                    <!-- 局限性指示 -->
+                    <text x="100" y="130" font-size="14" text-anchor="middle" fill="#666">二选一的困境</text>
+                </svg>
+            </div>
+            
+            <div class="transform-arrow">→</div>
+            
+            <div class="thinking-box creative-thinking">
+                <div class="thinking-header creative-header">创新思维：A+B+C+D+...</div>
+                <svg width="200" height="100" viewBox="0 0 200 100">
+                    <!-- 中心想法 -->
+                    <circle cx="100" cy="50" r="25" fill="#4CAF50"/>
+                    <text x="100" y="57" font-size="12" fill="white" text-anchor="middle" font-weight="bold">核心需求</text>
+                    
+                    <!-- 扩散的选择 -->
+                    <circle cx="50" cy="25" r="15" fill="#81C784"/>
+                    <circle cx="150" cy="25" r="15" fill="#81C784"/>
+                    <circle cx="50" cy="75" r="15" fill="#81C784"/>
+                    <circle cx="150" cy="75" r="15" fill="#81C784"/>
+                    <circle cx="25" cy="50" r="15" fill="#81C784"/>
+                    <circle cx="175" cy="50" r="15" fill="#81C784"/>
+                    
+                    <!-- 连接线 -->
+                    <line x1="100" y1="50" x2="50" y2="25" stroke="#4CAF50" stroke-width="2"/>
+                    <line x1="100" y1="50" x2="150" y2="25" stroke="#4CAF50" stroke-width="2"/>
+                    <line x1="100" y1="50" x2="50" y2="75" stroke="#4CAF50" stroke-width="2"/>
+                    <line x1="100" y1="50" x2="150" y2="75" stroke="#4CAF50" stroke-width="2"/>
+                    <line x1="100" y1="50" x2="25" y2="50" stroke="#4CAF50" stroke-width="2"/>
+                    <line x1="100" y1="50" x2="175" y2="50" stroke="#4CAF50" stroke-width="2"/>
+                </svg>
+                
+                <div class="options-grid">
+                    <div class="option-bubble">分期付款</div>
+                    <div class="option-bubble">以物换物</div>
+                    <div class="option-bubble">推荐客户</div>
+                    <div class="option-bubble">合作展示</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="wisdom-box">
+            <div class="wisdom-quote">"创意的空间需要在压力之外"</div>
+            <div>💡 大脑在压力下会产生认知窄化，限制创造性思维</div>
+            
+            <div class="challenge">
+                挑战：除了讨价还价，还有什么可能？给自己30秒，想3个创意方案！
+            </div>
+        </div>
+    </div>
+</body>
+</html>

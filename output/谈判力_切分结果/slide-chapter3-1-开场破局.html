@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开场破局 - 人性七大原力</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: white;
+            color: #2C3E50;
+            overflow: hidden;
+        }
+        
+        .slide {
+            width: 1000px;
+            height: 562px;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .title {
+            font-size: 48px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #2C3E50;
+            line-height: 1.2;
+        }
+        
+        .content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex: 2;
+            gap: 80px;
+        }
+        
+        .left-section {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .right-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        .pyramid-crossed {
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .pyramid-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #7F8C8D;
+        }
+        
+        .case {
+            background: #ECF0F1;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #E67E22;
+        }
+        
+        .case-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2C3E50;
+        }
+        
+        .case-desc {
+            font-size: 16px;
+            color: #34495E;
+            line-height: 1.4;
+        }
+        
+        .cross-line {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200px;
+            height: 8px;
+            background: #E74C3C;
+            transform: translate(-50%, -50%) rotate(45deg);
+            border-radius: 4px;
+        }
+        
+        .question {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            color: #E67E22;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="title">
+            饿着肚子的诗人<br>为什么会为尊严而死？
+        </div>
+        
+        <div class="content">
+            <div class="left-section">
+                <div class="pyramid-title">马斯洛金字塔<br>传统理论</div>
+                <div class="pyramid-crossed">
+                    <svg width="200" height="180" viewBox="0 0 200 180">
+                        <!-- 马斯洛金字塔 -->
+                        <polygon points="100,20 180,160 20,160" fill="#BDC3C7" stroke="#95A5A6" stroke-width="2"/>
+                        <line x1="30" y1="140" x2="170" y2="140" stroke="#7F8C8D" stroke-width="1"/>
+                        <line x1="40" y1="120" x2="160" y2="120" stroke="#7F8C8D" stroke-width="1"/>
+                        <line x1="50" y1="100" x2="150" y2="100" stroke="#7F8C8D" stroke-width="1"/>
+                        <line x1="60" y1="80" x2="140" y2="80" stroke="#7F8C8D" stroke-width="1"/>
+                        
+                        <!-- 层级标签 -->
+                        <text x="100" y="150" text-anchor="middle" font-size="12" fill="#7F8C8D">生理需求</text>
+                        <text x="100" y="130" text-anchor="middle" font-size="10" fill="#7F8C8D">安全</text>
+                        <text x="100" y="110" text-anchor="middle" font-size="10" fill="#7F8C8D">社交</text>
+                        <text x="100" y="90" text-anchor="middle" font-size="10" fill="#7F8C8D">尊重</text>
+                        <text x="100" y="70" text-anchor="middle" font-size="10" fill="#7F8C8D">自我实现</text>
+                    </svg>
+                    <div class="cross-line"></div>
+                </div>
+            </div>
+            
+            <div class="right-section">
+                <div class="case">
+                    <div class="case-title">🏛️ 富翁自杀</div>
+                    <div class="case-desc">物质丰富 + 精神空虚 = 生命终结</div>
+                </div>
+                
+                <div class="case">
+                    <div class="case-title">🔥 革命者绝食</div>
+                    <div class="case-desc">生存威胁 + 理想驱动 = 宁死不屈</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="question">
+            马斯洛需求无法解释这个悖论
+        </div>
+    </div>
+</body>
+</html>

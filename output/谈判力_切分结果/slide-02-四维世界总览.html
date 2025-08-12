@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四维世界总览</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: white;
+            color: #333;
+        }
+        .slide {
+            width: 1000px;
+            height: 562.5px;
+            margin: 0 auto;
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+        .slide-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2E5BBA;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .comparison-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex: 1;
+        }
+        .traditional-side {
+            width: 35%;
+            text-align: center;
+        }
+        .arrow {
+            width: 15%;
+            text-align: center;
+        }
+        .principle-side {
+            width: 35%;
+            text-align: center;
+        }
+        .method-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .traditional-title {
+            color: #E74C3C;
+        }
+        .principle-title {
+            color: #2E5BBA;
+        }
+        .dimension-label {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .question {
+            background: #FFF3CD;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <h1 class="slide-title">人类天生倾向于将复杂的利益冲突简化为立场对立</h1>
+        
+        <div class="comparison-container">
+            <div class="traditional-side">
+                <h2 class="method-title traditional-title">传统谈判（一维）</h2>
+                <div class="dimension-label">↓</div>
+                <svg width="200" height="300" viewBox="0 0 200 300">
+                    <!-- 价格线 -->
+                    <line x1="100" y1="50" x2="100" y2="250" stroke="#E74C3C" stroke-width="4"/>
+                    <!-- 75元标记 -->
+                    <circle cx="100" cy="80" r="8" fill="#E74C3C"/>
+                    <text x="120" y="85" font-size="20" font-weight="bold" fill="#E74C3C">75¥</text>
+                    <!-- 中间冲突区域 -->
+                    <rect x="90" y="120" width="20" height="80" fill="#FFE6E6" stroke="#E74C3C" stroke-width="2"/>
+                    <!-- 15元标记 -->
+                    <circle cx="100" cy="220" r="8" fill="#E74C3C"/>
+                    <text x="120" y="225" font-size="20" font-weight="bold" fill="#E74C3C">15¥</text>
+                    <!-- 战争图标 -->
+                    <text x="70" y="170" font-size="24">⚔️</text>
+                </svg>
+                <div style="font-size: 18px; color: #E74C3C; font-weight: bold;">价格线</div>
+            </div>
+            
+            <div class="arrow">
+                <svg width="100" height="100" viewBox="0 0 100 100">
+                    <path d="M10,50 L70,50" stroke="#FF6B35" stroke-width="4" marker-end="url(#arrowhead)"/>
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#FF6B35"/>
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+            
+            <div class="principle-side">
+                <h2 class="method-title principle-title">原则谈判（四维）</h2>
+                <div class="dimension-label">↓</div>
+                <svg width="200" height="300" viewBox="0 0 200 300">
+                    <!-- 四维空间立体图 -->
+                    <!-- 第四维：标准 -->
+                    <rect x="50" y="50" width="100" height="30" fill="#2E5BBA" rx="5"/>
+                    <text x="100" y="70" font-size="14" fill="white" text-anchor="middle" font-weight="bold">第四维：标准</text>
+                    
+                    <!-- 第三维：选择 -->
+                    <rect x="60" y="90" width="100" height="30" fill="#4A7BC8" rx="5"/>
+                    <text x="110" y="110" font-size="14" fill="white" text-anchor="middle" font-weight="bold">第三维：选择</text>
+                    
+                    <!-- 第二维：利益 -->
+                    <rect x="70" y="130" width="100" height="30" fill="#6B95D1" rx="5"/>
+                    <text x="120" y="150" font-size="14" fill="white" text-anchor="middle" font-weight="bold">第二维：利益</text>
+                    
+                    <!-- 第一维：人事 -->
+                    <rect x="80" y="170" width="100" height="30" fill="#8CAFDA" rx="5"/>
+                    <text x="130" y="190" font-size="14" fill="white" text-anchor="middle" font-weight="bold">第一维：人事</text>
+                    
+                    <!-- 连接线显示立体感 -->
+                    <path d="M50,50 L60,90 M150,50 L160,90 M60,90 L70,130 M160,90 L170,130 M70,130 L80,170 M170,130 L180,170" 
+                          stroke="#2E5BBA" stroke-width="2" opacity="0.5"/>
+                </svg>
+                <div style="font-size: 18px; color: #2E5BBA; font-weight: bold;">价值空间</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            ⚠️警示：每当我们把复杂的多维利益压缩成一维的立场对立时，冲突就不可避免地锁死了。
+        </div>
+    </div>
+</body>
+</html>

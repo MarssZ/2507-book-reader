@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第一维：人事分离术</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: white;
+            color: #333;
+        }
+        .slide {
+            width: 1000px;
+            height: 562.5px;
+            margin: 0 auto;
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+        .slide-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2E5BBA;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .comparison-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex: 1;
+        }
+        .mode-box {
+            width: 40%;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .traditional-mode {
+            background: linear-gradient(135deg, #FFE6E6, #FFF0F0);
+            border: 3px solid #E74C3C;
+        }
+        .upgraded-mode {
+            background: linear-gradient(135deg, #E6F3FF, #F0F8FF);
+            border: 3px solid #2E5BBA;
+        }
+        .mode-header {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .traditional-header {
+            color: #E74C3C;
+        }
+        .upgraded-header {
+            color: #2E5BBA;
+        }
+        .vs-arrow {
+            width: 15%;
+            text-align: center;
+            font-size: 48px;
+            color: #FF6B35;
+        }
+        .core-message {
+            background: #FFF8E1;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .golden-quote {
+            font-size: 22px;
+            font-weight: bold;
+            color: #F57C00;
+            margin-bottom: 15px;
+        }
+        .example {
+            font-size: 18px;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <h1 class="slide-title">🤝 第一维：人事分离术</h1>
+        
+        <div class="comparison-container">
+            <div class="mode-box traditional-mode">
+                <div class="mode-header traditional-header">❌ 传统模式</div>
+                <svg width="250" height="200" viewBox="0 0 250 200">
+                    <!-- 两个对立的人 -->
+                    <circle cx="60" cy="80" r="25" fill="#E74C3C" opacity="0.8"/>
+                    <text x="60" y="87" font-size="16" fill="white" text-anchor="middle" font-weight="bold">你</text>
+                    
+                    <circle cx="190" cy="80" r="25" fill="#E74C3C" opacity="0.8"/>
+                    <text x="190" y="87" font-size="16" fill="white" text-anchor="middle" font-weight="bold">我</text>
+                    
+                    <!-- 剑战图标 -->
+                    <text x="125" y="87" font-size="32" text-anchor="middle">⚔️</text>
+                    
+                    <!-- 下箭头 -->
+                    <path d="M125,120 L125,140" stroke="#E74C3C" stroke-width="3" marker-end="url(#arrowdown1)"/>
+                    <defs>
+                        <marker id="arrowdown1" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                            <polygon points="0,0 10,5 0,10" fill="#E74C3C"/>
+                        </marker>
+                    </defs>
+                    
+                    <!-- 结果 -->
+                    <text x="125" y="165" font-size="18" text-anchor="middle" fill="#E74C3C" font-weight="bold">价格战争</text>
+                </svg>
+            </div>
+            
+            <div class="vs-arrow">→</div>
+            
+            <div class="mode-box upgraded-mode">
+                <div class="mode-header upgraded-header">✅ 升级模式</div>
+                <svg width="250" height="200" viewBox="0 0 250 200">
+                    <!-- 两个合作的人 -->
+                    <circle cx="90" cy="60" r="25" fill="#2E5BBA" opacity="0.8"/>
+                    <text x="90" y="67" font-size="16" fill="white" text-anchor="middle" font-weight="bold">你</text>
+                    
+                    <circle cx="160" cy="60" r="25" fill="#2E5BBA" opacity="0.8"/>
+                    <text x="160" y="67" font-size="16" fill="white" text-anchor="middle" font-weight="bold">我</text>
+                    
+                    <!-- 握手图标 -->
+                    <text x="125" y="67" font-size="24" text-anchor="middle">🤝</text>
+                    
+                    <!-- 两个下箭头 -->
+                    <path d="M100,100 L100,120" stroke="#2E5BBA" stroke-width="3" marker-end="url(#arrowdown2)"/>
+                    <path d="M150,100 L150,120" stroke="#2E5BBA" stroke-width="3" marker-end="url(#arrowdown2)"/>
+                    <defs>
+                        <marker id="arrowdown2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                            <polygon points="0,0 10,5 0,10" fill="#2E5BBA"/>
+                        </marker>
+                    </defs>
+                    
+                    <!-- 共同面对的问题 -->
+                    <rect x="80" y="130" width="90" height="30" fill="#FF6B35" rx="15" opacity="0.8"/>
+                    <text x="125" y="150" font-size="14" text-anchor="middle" fill="white" font-weight="bold">共同问题</text>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="core-message">
+            <div class="golden-quote">"把对方想象成你的队友，肩并肩面对共同的敌人"</div>
+            <div class="example">
+                💡 铜盘子案例：难题不是"他要75美元"，而是"如何让交易对双方都有价值"
+            </div>
+        </div>
+    </div>
+</body>
+</html>
