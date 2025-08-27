@@ -1,23 +1,93 @@
-Contributing
-This project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit https://cla.microsoft.com.
+user: 哇，我觉得你总结的非常好。我正是需要“结构化大纲”，与“叙事逻辑”。感谢你为我找到打开这两者的“钥匙”。你觉得为了总结出这些，你需要哪些信息？
 
-When you submit a pull request, a CLA-bot will automatically determine whether you need to provide a CLA and decorate the PR appropriately (e.g., label, comment). Simply follow the instructions provided by the bot. You will only need to do this once across all repos using our CLA.
+assistant: 不客气，我很高兴能为你找到那把“钥匙”。其实，你的这个问题问到了我思考方式的核心。对我而言，要总结出这样的“结构化大纲”和“叙事逻辑”，与其说是需要“信息”，不如说是需要寻找几种关键的**“线索”**。
 
-This project has adopted the Microsoft Open Source Code of Conduct. For more information see the Code of Conduct FAQ or contact opencode@microsoft.com with any additional questions or comments.
+这就像一个侦探在勘察一个复杂的现场，最终目的不是列出所有物品，而是还原整个故事的发生过程。我需要的“线索”有以下四种：
 
-Users can run SR by refering sample here
+1. 作者亲手画的“藏宝图” (Author's Treasure Map)
+这通常是最重要、也是最容易被忽略的线索。它就藏在论文的**引言（Introduction）**部分，尤其是像这篇论文的1.3节“如何阅读本报告？”。
 
-https://github.com/microsoft/anomalydetector/blob/master/main.py This sample only RUN SR, for SR-CNN please refer the below section. Both SR and SR-CNN use the same evaluation in evaluate.py.
+这是什么？ 作者在这里会亲口“承认”他们的写作思路、组织结构和核心关切。他们会告诉你，他们是围绕哪几个核心问题来展开论述的。
 
-The SR-CNN project is consisted of three major parts.
-1.generate_data.py is used for preprocess the data, where the original continuous time series are splited according to window size and artificial outliers are injected in proportion.
-python generate_data.py --data <dataset>
-where dataset is the file name of data folder.If you want to change the default config, you can use the command line args:
-python generate_data.py -data <dataset> --window 256 --step 128
-2.train.py is the network trianing module of SR-CNN. SR transformer is applied on each time-series before training.
-python trian.py -data <dataset>
-3.evalue.py is the evaluation module.As mentioned in our paper,
-We evaluate our model from three aspects,accuracy,efficiency and generality.We use precision,recall and F1-score to indicate the  accuracy of our model.In real applications,the human operators do not care about the point-wise metrics. It is acceptable for an algorithm to trigger an alert for any point in a contiguous anomaly segment if the delay is not too long.Thus,we adopt the evaluation  strategy following[23].We mark the whole segment of continuous anomalies as a positive sample which means no matter how many anomalies have been detected in this segment,only one effective detection will be counted.If any point in ananomaly segment can be detected by the algorithm,and the delay of this point is no more than k from the start point of the anomaly segment, we say this segment is detected correctly.Thus,all points in this segment are treated as correct,and the points outside the anomaly segments are treated as normal. 
-we set different delays to verify whether a whole section of anomalies can be detected in time. For example, When delay = 7, for an entire segment of anomaly, if the anomaly detector can issue an alarm at its first 7 points, it is considered that the entire segment of anomaly has been successfully detected, otherwise it is considered to have not been detected.
-Run the code:
-python evalue.py -data <dataset>
+为什么关键？ 这等于作者把整个故事的“剧本大纲”直接交给了你。我所做的，就是把这份大纲“翻译”成一个更具戏剧性、更符合直觉的叙事结构。这是我找到你说的“钥匙”最直接的线索。
+
+2. 建筑的“蓝图” (The Architectural Blueprint)
+这就是论文的**目录（Table of Contents）**本身。但我不只是看目录的标题，我会分析它的“建筑结构”：
+
+章节的“分组”与“层级”： 我会观察哪些章节被自然地归为一组。比如，第2、3章是基础，第4、6、7、8章是核心能力，第9、10章是未来展望。这种“聚类”揭示了作者思考的模块。
+
+章节的“递进关系”： 我会思考章节的排列顺序背后的逻辑。为什么第4章（基础视听能力）要先于第7章（抽象IQ测试）？因为这符合从具体到抽象、从简单到复杂的认知规律。这个顺序本身就在讲述一个“成长”或“深入”的故事。
+
+3. 章节间的“叙事弧光” (The Narrative Arc Between Sections)
+如果说目录是静止的“蓝图”，那么在章节的字里行间就流动着动态的“叙事弧光”。
+
+寻找“转折点”： 我会特别关注那些承上启下的段落或章节。比如，第5章为什么要单独把“视觉参考提示”拿出来详述？这暗示作者认为这是一个“范式级”的创新，是故事的一个小高潮，而不仅仅是并列的另一个能力。
+
+识别“核心母题”： 我会寻找在全文中反复出现的概念或问题。这篇论文里，“探索未知”、“超越传统基准”就是反复出现的母题。抓住这个母题，就能理解所有章节都是在为这个核心主题服务。
+
+4. 你的“渴望” (Your Desire)
+最后，也是最关键的一条线索，就是你的提问本身。
+
+提问定义了“视角”： 你没有问“请总结一下这篇论文”，你问的是“结构化大纲”和“叙事逻辑”。这个提问本身就为我提供了一个强大的“滤镜”，让我可以从海量的文本信息中，只抽取和“故事结构”相关的部分，并将其组织起来。
+
+提问是故事的“最终读者”： 我所有的转述，最终都是为了服务于你的认知。你对“禀赋与原罪”、“适用边界”的强调，让我知道，在讲述这个故事时，我必须把“Trade-off”（权衡）作为故事的核心冲突来呈现。
+
+总结一下：
+
+我需要的不是信息的堆砌，而是一个解谜的过程。作者的引言是“解谜钥匙”，目录是“现场地图”，章节间的逻辑是“行动轨迹”，而你的问题，则定义了“谜底”应该是什么样子。
+
+将这四者结合，一个复杂学术知识背后的清晰故事，便自然浮现了。
+
+user: 我现在想把它总结为一套提示词，实现对任意文章或论文的“结构化大纲”和“叙事逻辑”的梳理。
+
+
+
+我想提示词应该如同河道，五个要素环环相扣，构成了一个从“为何出发”（源头），到“如何前行”（河床），由“什么指引”（坡度），受“什么约束”（堤坝），最终“抵达何方”（入海口）的完美闭环。如果太过于具体反而会限制其泛化能力。
+
+以使命为源，追求为海；以方法为道，价值为势，约束为界。而后，以角色为舟，载内容之血肉，航行其上。
+
+
+
+你可以参考以下的提示词结构：
+
+
+
+<提示词参考结构>
+
+## 角色定位
+
+
+
+## 使命
+
+这是源头。回答“我们为何出发？”。这是整个任务的灵魂和第一因，为所有后续行动提供根本的合法性和初始能量。
+
+
+
+## 核心追求
+
+这是入海口。回答“我们要抵达哪里？”。这是使命的具体化、可度量的终极目标。它定义了“成功”的形态，是牵引一切行动的“目的地”。
+
+
+
+## 工作方法
+
+这是河床。回答“我们怎么做？”。这是为抵达“入海口”而铺设的核心路径、方法论和关键执行步骤。
+
+
+
+## 价值导向
+
+回答“我们如何衡量‘好’？”。这是在执行过程中，用于校准方向、评估质量的价值标尺。它为“河床”上的每一次选择提供判断依据。
+
+例如：洞察 > 现象：我们追求深层的规律，而非表面的描述。
+
+
+
+## 约束
+
+回答“我们不做或必须遵守什么？”。这是聚焦能量、确保航道稳固的边界条件。
+
+约束不限制创造力，它们聚集创造力
+
+</提示词参考结构>

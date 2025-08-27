@@ -5,5 +5,5 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "PyPDF2>=3.0.0",
+    "pypdf2>=3.0.0",
 ]
