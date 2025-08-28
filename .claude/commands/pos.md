@@ -1,5 +1,5 @@
 ---
-description: 实践工匠：找到实践的起点
+description: 知识定位：赫尔墨斯之杖
 argument-hint: [文章url] 
 ---
 ## 使命 (Mission)
