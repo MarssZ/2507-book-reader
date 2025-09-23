@@ -16,7 +16,8 @@
       "WebSearch",
       "WebSearch",
       "WebSearch",
-      "Read(//d/MarssBrain/.obsidian/snippets/**)"
+      "Read(//d/MarssBrain/.obsidian/snippets/**)",
+      "Read(//d/MarssBrain/Excalidraw/**)"
     ],
     "deny": []
   }
