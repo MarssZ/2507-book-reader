@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>概念织网者：《理解媒介》生命之树</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(to bottom, #fdfbfb, #ebedee);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #333;
+        }
+
+        h1 {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #7f8c8d;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        #graph-container {
+            width: 90%;
+            max-width: 1600px;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading {
+            color: #7f8c8d;
+            font-size: 18px;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 16px;
+            padding: 20px;
+            border: 1px solid #e74c3c;
+            border-radius: 8px;
+            background-color: #fdf2f2;
+        }
+
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #download-btn {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #34495e;
+            color: #ecf0f1;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 16px;
+        }
+
+        #download-btn:hover {
+            background-color: #2c3e50;
+        }
+
+        #download-btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .legend {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            width: 280px;
+        }
+        
+        .legend-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            margin-right: 12px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>《理解媒介》生命之树</h1>
+    <p>—— 思想的脉络，由概念织网者呈现</p>
+
+    <div id="graph-container">
+        <div class="loading">正在加载图谱...</div>
+    </div>
+
+    <div class="controls">
+        <div class="legend">
+            <div class="legend-title">配色图例</div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #A67B5B;"></div>
+                <span>核心原理</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #E6CBA5;"></div>
+                <span>人的延伸/感知</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #C27D65;"></div>
+                <span>媒介特性 (热)</span>
+            </div>
+             <div class="legend-item">
+                <div class="legend-color" style="background-color: #8FB2C2;"></div>
+                <span>媒介特性 (冷)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #B0B7C1;"></div>
+                <span>环境效应</span>
+            </div>
+             <div class="legend-item">
+                <div class="legend-color" style="background-color: #D8D8D8;"></div>
+                <span>媒介实例</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #B4AEC3;"></div>
+                <span>人的反应/状态</span>
+            </div>
+        </div>
+        <button id="download-btn" disabled>下载为PNG图片</button>
+    </div>
+
+    <!-- 尝试多个CDN源 -->
+    <script>
+        let vizLoaded = false;
+        let currentScript = 0;
+        
+        const cdnSources = [
+            {
+                main: 'https://cdn.jsdelivr.net/npm/viz.js@2.1.2/viz.min.js',
+                render: 'https://cdn.jsdelivr.net/npm/viz.js@2.1.2/full.render.min.js'
+            },
+            {
+                main: 'https://unpkg.com/viz.js@2.1.2/viz.min.js',
+                render: 'https://unpkg.com/viz.js@2.1.2/full.render.min.js'
+            }
+        ];
+
+        function loadNextCDN() {
+            if (currentScript >= cdnSources.length) {
+                showError('无法加载Viz.js库，请检查网络连接');
+                return;
+            }
+
+            const source = cdnSources[currentScript];
+            
+            const mainScript = document.createElement('script');
+            mainScript.src = source.main;
+            mainScript.onload = function() {
+                const renderScript = document.createElement('script');
+                renderScript.src = source.render;
+                renderScript.onload = function() {
+                    vizLoaded = true;
+                    renderGraph();
+                };
+                renderScript.onerror = function() {
+                    currentScript++;
+                    loadNextCDN();
+                };
+                document.head.appendChild(renderScript);
+            };
+            mainScript.onerror = function() {
+                currentScript++;
+                loadNextCDN();
+            };
+            document.head.appendChild(mainScript);
+        }
+
+        function showError(message) {
+            const container = document.getElementById('graph-container');
+            container.innerHTML = `<div class="error">${message}</div>`;
+        }
+
+        function renderGraph() {
+            const dotString = `
+            digraph LifeTree {
+                // Graph settings - 使用更兼容的字体
+                graph [rankdir=TB, splines=spline, bgcolor="transparent", pad="0.5"];
+                node [shape=record, style="filled,rounded", fontname="SimHei", fontsize=14, penwidth=0.5];
+                edge [fontname="SimHei", fontsize=10, fontcolor="#666666", color="#888888"];
+
+                // --- Node Definitions ---
+                
+                // Layer 1: Root Principle
+                L1_Msg [label="{媒介即讯息 | 形式本身的影响\\n超越其承载的内容}", fillcolor="#A67B5B", fontcolor="#FFFFFF"];
+
+                // Layer 2: Core Concept
+                L2_Ext [label="{人的延伸 | 技术是身体的义肢\\n重塑我们的存在}", fillcolor="#E6CBA5"];
+
+                // Layer 3: Media Dichotomy
+                L3_Hot [label="{热媒介 | 高密度信息的灌输\\n催生被动的旁观者}", fillcolor="#C27D65", fontcolor="#FFFFFF"];
+                L3_Cool [label="{冷媒介 | 低密度信息的邀请\\n唤醒主动的参与者}", fillcolor="#8FB2C2", fontcolor="#FFFFFF"];
+
+                // Layer 4: Sensory Impact
+                L4_Sense [label="{感官比率重塑 | 媒介改变感官的平衡\\n进而改变思维方式}", fillcolor="#E6CBA5"];
+
+                // Layer 5: Perceptual Environments
+                L5_Visual [label="{视觉空间 | 线性、连续、均匀\\n由拼音字母和印刷术主导}", fillcolor="#B0B7C1"];
+                L5_Acoustic [label="{听觉空间 | 同步、整体、交融\\n由电力媒介主导}", fillcolor="#B0B7C1"];
+
+                // Layer 6: Historical Eras
+                L6_Mech [label="{机械印刷时代 | 视觉主导，强调个体与分割}", fillcolor="#B0B7C1"];
+                L6_Elec [label="{电力时代 | 听觉触觉复兴，强调关联与整体}", fillcolor="#B0B7C1"];
+                
+                // Layer 7: Societal Transformation
+                L7_Detribal [label="{去部落化 | 印刷术促成个人主义和民族国家}", fillcolor="#B0B7C1"];
+                L7_Retribal [label="{再部落化 | 电力媒介使人类重新连接}", fillcolor="#B0B7C1"];
+
+                // Layer 8: Ultimate Outcome
+                L8_Village [label="{地球村 | 电力媒介压缩时空\\n天涯若同室共处}", fillcolor="#A67B5B", fontcolor="#FFFFFF"];
+
+                // Side Branch: Human Response
+                SB_Narcosis [label="{自恋的麻木 | 当延伸的自我成为环境\\n我们便对它视而不见}", fillcolor="#B4AEC3", fontcolor="#FFFFFF"];
+                
+                // Media Examples
+                EX_Print [label="{印刷术 | 典型的热媒介\\n视觉文化的奠基石}", fillcolor="#D8D8D8"];
+                EX_TV [label="{电视 | 典型的冷媒介\\n触觉与参与的马赛克}", fillcolor="#D8D8D8"];
+
+                // --- Edge Definitions ---
+                L1_Msg -> L2_Ext [label="源于"];
+                L2_Ext -> L3_Hot [label="表现为"];
+                L2_Ext -> L3_Cool [label="表现为"];
+                L2_Ext -> SB_Narcosis [label="引发", constraint=false];
+                
+                L3_Hot -> L4_Sense [label="导致"];
+                L3_Cool -> L4_Sense [label="导致"];
+                
+                L4_Sense -> L5_Visual [label="若视觉强化"];
+                L4_Sense -> L5_Acoustic [label="若多感官融合"];
+                
+                L5_Visual -> L6_Mech [label="塑造"];
+                L5_Acoustic -> L6_Elec [label="塑造"];
+                
+                L6_Mech -> L7_Detribal [label="驱动"];
+                L6_Elec -> L7_Retribal [label="驱动"];
+                
+                L7_Retribal -> L8_Village [label="终成"];
+                L7_Detribal -> L8_Village [label="被超越", style=dashed];
+
+                // Edges for examples
+                EX_Print -> L3_Hot [label="是"];
+                EX_TV -> L3_Cool [label="是"];
+                EX_Print -> L5_Visual [label="强化"];
+                EX_TV -> L5_Acoustic [label="复兴"];
+                
+                // Layout control
+                {rank=same; L3_Hot; L3_Cool;}
+                {rank=same; L5_Visual; L5_Acoustic;}
+                {rank=same; L6_Mech; L6_Elec;}
+                {rank=same; L7_Detribal; L7_Retribal;}
+            }
+            `;
+
+            try {
+                const viz = new Viz();
+                const container = document.getElementById('graph-container');
+
+                viz.renderSVGElement(dotString)
+                    .then(element => {
+                        container.innerHTML = '';
+                        container.appendChild(element);
+                        document.getElementById('download-btn').disabled = false;
+                    })
+                    .catch(error => {
+                        console.error('Viz.js 渲染错误:', error);
+                        showError(`图谱渲染失败: ${error.message || '未知错误'}`);
+                    });
+            } catch (error) {
+                console.error('Viz.js 初始化错误:', error);
+                showError(`Viz.js 初始化失败: ${error.message || '未知错误'}`);
+            }
+        }
+
+        // 下载功能
+        document.getElementById('download-btn').addEventListener('click', () => {
+            const svgElement = document.querySelector('#graph-container svg');
+            if (!svgElement) {
+                alert('图谱尚未渲染完成，请稍候。');
+                return;
+            }
+
+            try {
+                const svgData = new XMLSerializer().serializeToString(svgElement);
+                const canvas = document.createElement('canvas');
+                const svgSize = svgElement.getBoundingClientRect();
+                
+                // Add a margin and scale for better resolution
+                const scale = 2;
+                canvas.width = (svgSize.width + 40) * scale;
+                canvas.height = (svgSize.height + 40) * scale;
+                
+                const ctx = canvas.getContext('2d');
+                
+                // Create a white background
+                ctx.fillStyle = '#f7f8f8';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const img = new Image();
+                img.onload = function () {
+                    ctx.drawImage(img, 20 * scale, 20 * scale, svgSize.width * scale, svgSize.height * scale);
+                    const link = document.createElement('a');
+                    link.download = '理解媒介_生命之树.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                };
+                img.onerror = function() {
+                    alert('图片生成失败，请重试。');
+                };
+                img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+            } catch (error) {
+                console.error('下载失败:', error);
+                alert('下载失败，请重试。');
+            }
+        });
+
+        // 开始加载
+        loadNextCDN();
+    </script>
+</body>
+</html> 
