@@ -10,33 +10,34 @@ from src.pdf_splitter import PDFSplitter
 
 def main():
     # 🔧 配置区域 - 请修改这里
-    pdf_path = "./books/主动投资组合管理.pdf"  # 修改为你的PDF文件路径
+    pdf_path = "./books/ActivePortfolioManagement1999.pdf"  # 修改为你的PDF文件路径
     
     # 📋 章节配置 - 只需要填写起始页，结束页自动计算
     chapters = [
-        ("第0章_前言与序", 1),
-        ("第1章_绪论", 24),
-        ("第2章_资本资产定价模型CAPM", 35),
-        ("第3章_风险", 77),
-        ("第4章_超常收益率业绩基准和附加值", 143),
-        ("第5章_残差风险和残差收益率信息率", 176),
-        ("第6章_主动管理基本定律", 230),
-        ("第7章_预期收益率和套利定价理论", 263),
-        ("第8章_估值理论", 300),
-        ("第9章_估值实践", 336),
-        ("第10章_预测基础", 384),
-        ("第11章_高级预测", 431),
-        ("第12章_信息分析", 461),
-        ("第14章_信息时间尺度", 504),
-        ("第15章_多空投资", 603),
-        ("第16章_交易成本换手率和交易", 634),
-        ("第17章_业绩分析", 679),
-        ("第18章_资产配置", 732),
-        ("第19章_基准择时", 766),
-        ("第20章_主动管理的历史业绩", 793),
-        ("第21章_开放性问题", 812),
-        ("第22章_总结", 819),
-        ("附录", 824),
+        ("Preface_and_Acknowledgments", 5),
+        ("Chapter_1_Introduction", 9),
+        ("Chapter_2_Consensus_Expected_Returns_The_Capital_Asset_Pricing_Model", 18),
+        ("Chapter_3_Risk", 48),
+        ("Chapter_4_Exceptional_Return_Benchmarks_and_Value_Added", 95),
+        ("Chapter_5_Residual_Risk_and_Return_The_Information_Ratio", 117),
+        ("Chapter_6_The_Fundamental_Law_of_Active_Management", 154),
+        ("Chapter_7_Expected_Returns_and_the_Arbitrage_Pricing_Theory", 178),
+        ("Chapter_8_Valuation_in_Theory", 205),
+        ("Chapter_9_Valuation_in_Practice", 231),
+        ("Chapter_10_Forecasting_Basics", 266),
+        ("Chapter_11_Advanced_Forecasting", 300),
+        ("Chapter_12_Information_Analysis", 320),
+        ("Chapter_13_The_Information_Horizon", 352),
+        ("Chapter_14_Portfolio_Construction", 381),
+        ("Chapter_15_Long_Short_Investing", 424),
+        ("Chapter_16_Transactions_Costs_Turnover_and_Trading", 449),
+        ("Chapter_17_Performance_Analysis", 481),
+        ("Chapter_18_Asset_Allocation", 523),
+        ("Chapter_19_Benchmark_Timing", 546),
+        ("Chapter_20_The_Historical_Record_for_Active_Management", 564),
+        ("Chapter_21_Open_Questions", 578),
+        ("Chapter_22_Summary", 582),
+        ("Appendices", 586),
     ]
     
     # 🚀 执行切分
