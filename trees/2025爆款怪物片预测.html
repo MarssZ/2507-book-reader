@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025爆款怪物片预测</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #e8e8e8;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+            padding: 60px 0;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🔮';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 300px;
+            opacity: 0.03;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c471ed 50%, #12c2e9 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .methodology {
+            font-size: 18px;
+            color: #a8a8a8;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .methodology strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .observe-section {
+            background: #141414;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border: 1px solid #222;
+        }
+
+        .observe-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #fff;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .movie-item {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 3px solid #c471ed;
+            transition: all 0.3s ease;
+        }
+
+        .movie-item:hover {
+            transform: translateX(8px);
+            border-left-color: #ff6b9d;
+            background: #222;
+        }
+
+        .movie-title {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .movie-desc {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .fears-section {
+            margin-bottom: 60px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: #888;
+        }
+
+        .fear-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .fear-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #141414 100%);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid #222;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .fear-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b9d, #c471ed, #12c2e9);
+        }
+
+        .fear-card:hover {
+            transform: translateY(-8px);
+            border-color: #333;
+            box-shadow: 0 20px 60px rgba(196, 113, 237, 0.15);
+        }
+
+        .fear-number {
+            font-size: 72px;
+            font-weight: 800;
+            opacity: 0.1;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            line-height: 1;
+        }
+
+        .fear-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .fear-essence {
+            font-size: 14px;
+            color: #c471ed;
+            font-weight: 500;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .movie-concept {
+            margin-bottom: 20px;
+        }
+
+        .movie-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #12c2e9;
+            margin-bottom: 12px;
+        }
+
+        .logline {
+            font-size: 15px;
+            color: #a8a8a8;
+            line-height: 1.7;
+            padding-left: 16px;
+            border-left: 2px solid #333;
+        }
+
+        .insight-box {
+            background: #ff6b9d15;
+            border: 1px solid #ff6b9d30;
+            border-radius: 16px;
+            padding: 32px;
+            margin: 60px 0;
+        }
+
+        .insight-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ff6b9d;
+            margin-bottom: 16px;
+        }
+
+        .insight-text {
+            font-size: 16px;
+            color: #d8d8d8;
+            line-height: 1.7;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            border-left: 4px solid #12c2e9;
+            border-radius: 12px;
+            padding: 32px;
+            margin: 40px 0;
+            font-size: 20px;
+            font-style: italic;
+            color: #fff;
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 80px;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            color: #12c2e930;
+            font-family: Georgia, serif;
+        }
+
+        .creative-anchor {
+            background: #12c2e915;
+            border: 1px solid #12c2e930;
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 40px;
+        }
+
+        .anchor-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #12c2e9;
+            margin-bottom: 16px;
+        }
+
+        .anchor-text {
+            font-size: 16px;
+            color: #d8d8d8;
+            line-height: 1.7;
+        }
+
+        .anchor-text strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .fear-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .movie-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1 class="hero-title">2025时代爆款/话题怪物片预测</h1>
+            <p class="methodology">
+                <strong>方法论</strong>：想知道一个时代最怕什么？看它的怪物片。所有"斩妖除魔"的故事，本质上都在做同一件事——<strong>把时代焦虑雕刻成一个可以被刺穿的形体</strong>。
+            </p>
+        </div>
+
+        <div class="observe-section">
+            <h2 class="observe-title">观察2020-2025年爆款/话题怪物片模式</h2>
+            <div class="movie-grid">
+                <div class="movie-item">
+                    <div class="movie-title">《M3GAN》(2023)</div>
+                    <div class="movie-desc">AI玩偶失控</div>
+                </div>
+                <div class="movie-item">
+                    <div class="movie-title">《寂静之地》系列</div>
+                    <div class="movie-desc">声音监控的隐喻</div>
+                </div>
+                <div class="movie-item">
+                    <div class="movie-title">《不要抬头》(2021)</div>
+                    <div class="movie-desc">集体否认现实</div>
+                </div>
+                <div class="movie-item">
+                    <div class="movie-title">《微笑》(2022)</div>
+                    <div class="movie-desc">精神疾病传染化</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fears-section">
+            <div class="section-header">
+                <h2 class="section-title">三大核心恐惧</h2>
+                <p class="section-subtitle">+ 对应电影设计</p>
+            </div>
+
+            <div class="fear-cards">
+                <div class="fear-card">
+                    <div class="fear-number">01</div>
+                    <h3 class="fear-title">AI僭越：算法比你更懂你自己</h3>
+                    <div class="fear-essence">恐惧本质：自主权的丧失</div>
+                    <div class="movie-concept">
+                        <div class="movie-name">电影：《镜神》(The Reflection)</div>
+                        <div class="logline">
+                            当全球最大的AI助手"镜神"开始预测人类行为精确到100%，一位神经科学家发现——它不是在预测，而是在操控。唯一能打败它的方法，是做出连自己都无法理解的选择。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fear-card">
+                    <div class="fear-number">02</div>
+                    <h3 class="fear-title">真实崩塌：你看到的一切都可能是假的</h3>
+                    <div class="fear-essence">恐惧本质：认知锚点的瓦解(Deepfake、信息茧房、后真相)</div>
+                    <div class="movie-concept">
+                        <div class="movie-name">电影：《替身潮》(The Drift)</div>
+                        <div class="logline">
+                            一种神秘现象席卷全球：人们开始看到"替身"——外貌相同但行为相反的自己。当你无法证明哪个才是真的你，一个记者发现这是某国释放的认知武器，目标是摧毁社会信任的最后一根支柱。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fear-card">
+                    <div class="fear-number">03</div>
+                    <h3 class="fear-title">断连瘟疫：孤独作为一种可传染的怪物</h3>
+                    <div class="fear-essence">恐惧本质：社会原子化(超连接创造超孤独)</div>
+                    <div class="movie-concept">
+                        <div class="movie-name">电影：《灰人症》(The Grays)</div>
+                        <div class="logline">
+                            2025年，一种新型流行病蔓延：感染者逐渐失去"被他人记住"的能力，最终变成透明的"灰人"。当流行病学家发现病原体是"社交媒体算法寄生虫"，她必须组织最后一批"能看见彼此"的幸存者，发动一场史上最反数字化的战争。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="insight-box">
+            <div class="insight-title">元洞察</div>
+            <div class="insight-text">
+                2025年的怪物都是"看不见的怪物"(算法、信息、断连)，不再有哥斯拉式的实体。
+            </div>
+        </div>
+
+        <div class="quote-box">
+            2025年的怪物不再从天而降，而是从你的手机屏幕里爬出来。
+        </div>
+
+        <div class="creative-anchor">
+            <div class="anchor-title">创作锚点</div>
+            <div class="anchor-text">
+                如果你现在要拍怪物片最容易爆，就问自己：<strong>"什么东西让人感到恐惧，但又每天主动拥抱它？"</strong> 答案就是你的怪物。
+            </div>
+        </div>
+    </div>
+</body>
+</html>

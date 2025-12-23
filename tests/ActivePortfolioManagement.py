@@ -10,12 +10,11 @@ from src.pdf_splitter import PDFSplitter
 
 def main():
     # 🔧 配置区域 - 请修改这里
-    pdf_path = "./books/Active Portfolio Management.pdf"  # 修改为你的PDF文件路径
+    pdf_path = "./books/ActivePortfolioManagement1999.pdf"  # 修改为你的PDF文件路径
     
     # 📋 章节配置 - 只需要填写起始页，结束页自动计算
     chapters = [
-        ("Preface", 5),
-        ("Acknowledgments", 8),
+        ("Preface_and_Acknowledgments", 5),
         ("Chapter_1_Introduction", 9),
         ("Chapter_2_Consensus_Expected_Returns_The_Capital_Asset_Pricing_Model", 18),
         ("Chapter_3_Risk", 48),
@@ -26,11 +25,11 @@ def main():
         ("Chapter_8_Valuation_in_Theory", 205),
         ("Chapter_9_Valuation_in_Practice", 231),
         ("Chapter_10_Forecasting_Basics", 266),
-        ("Chapter_11_Advanced_Forecasting", 299),
+        ("Chapter_11_Advanced_Forecasting", 300),
         ("Chapter_12_Information_Analysis", 320),
         ("Chapter_13_The_Information_Horizon", 352),
         ("Chapter_14_Portfolio_Construction", 381),
-        ("Chapter_15_Long/Short_Investing", 424),
+        ("Chapter_15_Long_Short_Investing", 424),
         ("Chapter_16_Transactions_Costs_Turnover_and_Trading", 449),
         ("Chapter_17_Performance_Analysis", 481),
         ("Chapter_18_Asset_Allocation", 523),
@@ -38,10 +37,7 @@ def main():
         ("Chapter_20_The_Historical_Record_for_Active_Management", 564),
         ("Chapter_21_Open_Questions", 578),
         ("Chapter_22_Summary", 582),
-        ("Appendix_A_Standard_Notation", 586),
-        ("Appendix_B_Glossary", 590),
-        ("Appendix_C_Return_and_Statistics_Basics", 596),
-        ("Index", 600),
+        ("Appendices", 586),
     ]
     
     # 🚀 执行切分

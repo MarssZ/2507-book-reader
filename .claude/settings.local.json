@@ -21,7 +21,10 @@
       "Read(//c/Users/serap/Pictures/**)",
       "Read(//d/MarssBrain/Resources/2025 最近读过的书/**)",
       "Bash(powershell:*)",
-      "Read(//d/MarssBrain/**)"
+      "Read(//d/MarssBrain/**)",
+      "Read(//f/Obsidian/resources/2025 最近读过的书/**)",
+      "Read(//f/MarssBrain/**)",
+      "Bash(chcp 65001)"
     ],
     "deny": []
   }

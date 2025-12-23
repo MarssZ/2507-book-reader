@@ -2,6 +2,6 @@
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.sh",
-    "padding": 0 // 可选：设置为 0 让状态栏延伸到边缘
+    "padding": 0
   }
 }
