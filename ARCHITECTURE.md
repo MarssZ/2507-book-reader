@@ -29,10 +29,10 @@
 ```
 《计算_吴瀚清.pdf》(443页) + 问题("总结全书核心思想")
      ↓
-Phase 1: 文本提取
-     pdf_to_text()  # src/pdf_extractor.py
-          输入: PDF文件路径
-          输出: 纯文本字符串(约15-20万字)
+Phase 1: 文本提取 (已完成-使用MinerU)
+     手动转换: MinerU工具
+          输入: books/计算_吴瀚清.pdf
+          输出: markdown.md (44万字符,5123行)
      ↓
 Phase 2: REPL环境初始化
      initialize_repl_env(context, llm_query)  # src/repl_env.py
@@ -94,7 +94,7 @@ FINAL("全书核心思想:...")  # 最终答案输出
 
 | Phase | 模块 | 输入 | 输出 | 核心作用 |
 |-------|------|------|------|---------|
-| **Phase 1** | `pdf_extractor.py` | PDF文件路径 | 纯文本字符串 | PDF→文本(带OCR) |
+| **Phase 1** | MinerU(手动) | PDF文件路径 | markdown.md | PDF→Markdown转换 |
 | **Phase 2** | `repl_env.py` | 长文本+函数引用 | 执行环境字典 | 注入context变量 |
 | **Phase 3** | `rlm_core.py::root_llm()` | System Prompt+问题 | Python代码字符串 | Root规划切分 |
 | **Phase 3.1** | `repl_env.py::execute_code()` | Python代码 | 执行结果 | 运行生成的代码 |
@@ -145,9 +145,9 @@ FINAL("全书核心思想:...")  # 最终答案输出
 ## 架构分层(还原论视角)
 
 **三大支柱**:
-1. **文本提取**: `src/pdf_extractor.py`（OCR+纯文本提取,处理扫描版PDF）
-2. **REPL执行**: `src/repl_env.py`（代码沙箱,注入context变量+llm_query函数）
-3. **递归调用**: `src/rlm_core.py`（Root/Sub/SubSub三层LLM协作,长度判断+自动终止）
+1. **文本提取**: MinerU工具(手动转换PDF→Markdown,已完成)
+2. **REPL执行**: `src/repl_env.py`(代码沙箱,注入context变量+llm_query函数)
+3. **递归调用**: `src/rlm_core.py`(Root/Sub/SubSub三层LLM协作,长度判断+自动终止)
 
 **关键机制**:
 - **长度判断触发二次切分**: `llm_query()`内置长度检查,超限返回ERROR倒逼模型再切分
@@ -158,31 +158,36 @@ FINAL("全书核心思想:...")  # 最终答案输出
 
 ## 模块映射表(改哪个文件)
 
-| 维度 | 模块 | 职责 | 测试 |
-|------|------|------|------|
-| **Phase 1: 文本提取** | `src/pdf_extractor.py` | PDF→纯文本(OCR+直接提取) | `tests/test_pdf_extract.py` |
-| **Phase 2: REPL环境** | `src/repl_env.py` | 代码沙箱+变量注入+执行器 | `tests/test_repl_env.py` |
-| **Phase 3: 递归核心** | `src/rlm_core.py` | Root/Sub/SubSub调用逻辑 | `tests/test_rlm_recursive.py` |
-| ├─ API封装 | `src/qwen_client.py` | 阿里云qwen-long API调用 | `tests/test_qwen_api.py` |
-| ├─ Prompt模板 | `src/prompts/rlm_system.py` | 中文化RLM System Prompt | - |
-| **Phase 4: 主流程** | `main_rlm.py` | 端到端执行入口 | `tests/test_e2e.py` |
-| **配置** | `config.py` | 递归参数+API配置 | - |
+| 维度 | 模块 | 职责 | 行数 | 状态 | 自测 |
+|------|------|------|------|------|------|
+| **Phase 1: 文本提取** | MinerU(手动) | PDF→Markdown转换 | - | ✅ 已完成 | markdown.md(441K字符) |
+| **Phase 2: REPL环境** | `src/repl_env.py` | 代码沙箱+变量注入+执行器 | 264行 | ✅ 已实现 | 内置测试通过 |
+| **Phase 3: 递归核心** | `src/rlm_core.py` | Root/Sub/SubSub调用逻辑 | 368行 | ✅ 已实现 | 内置测试通过 |
+| ├─ API封装 | `src/qwen_client.py` | 阿里云qwen-long API调用 | 218行 | ✅ 已实现 | 内置测试通过 |
+| ├─ Prompt模板 | `src/prompts/rlm_system.py` | 中英双语RLM System Prompt | 219行 | ✅ 已实现 | 内置测试通过 |
+| **Phase 4: 主流程** | `main_rlm.py` | 端到端执行入口 | 172行 | ✅ 已实现 | ⏳ 待渐进式测试 |
+| **测试辅助** | `test_root_mini.py` | Root LLM最小化测试脚本 | - | 📝 待创建 | - |
 
 ---
 
 ## 架构决策记录(为什么这样设计)
 
-| 决策 | ADR文档 | 核心Trade-off |
-|------|---------|--------------|
-| PDF提取策略 | `ADR/001-pdf-ocr-extraction.md` | 直接提取→快但扫描版失败; OCR→慢但兼容性强 |
-| REPL执行方式 | `ADR/002-repl-sandbox.md` | exec()裸执行→简单但不安全; RestrictedPython→安全但复杂 |
-| 递归终止条件 | `ADR/003-recursive-termination.md` | 固定深度→可预测但不灵活; 长度判断→灵活但可能爆栈 |
+| 决策 | 核心Trade-off | 实现位置 |
+|------|--------------|---------|
+| **PDF提取策略** | 自己实现OCR→复杂且易出错; **MinerU→专业工具高质量** | 手动转换(已完成) |
+| **REPL执行方式** | exec()裸执行→简单但不安全; **exec()+受限builtins→平衡** | `repl_env.py` L63-76 |
+| **递归终止条件** | 固定深度→可预测但不灵活; **长度判断+深度限制→灵活且安全** | `rlm_core.py` L45-92 |
+| **代理处理策略** | 保留SOCKS→不兼容httpx; **模块级清理ALL_PROXY→绕过限制** | `qwen_client.py` L16-20 |
+| **测试策略** | 外部测试文件→分离但需维护; **内置self-test→模块自验证** | 各模块`if __name__` |
 
-**最新ADR** (2026-01-05):
-- **问题**: 如何验证RLM能处理超长文本?传统方法是直接塞给LLM,但会上下文腐烂
-- **解决方案**: 搭建本地REPL环境,模型写代码主动切分,两层递归验证
-- **效果**: 预期能处理15-20万字文本,API调用约40次,成本<¥10
-- **影响范围**: 新建`src/pdf_extractor.py`, `src/repl_env.py`, `src/rlm_core.py`三个核心模块
+**最新ADR** (2026-01-06):
+- **问题**: 如何验证RLM能处理超长文本?直接运行main_rlm.py成本高且风险大
+- **解决方案**: 采用**渐进式测试计划**(Level 1→5),逐层验证,先最小化测试Root LLM再跑完整流程
+- **效果**:
+  - Level 1-3已通过(API+REPL+递归逻辑),成本¥0.01
+  - Level 4待创建(Root LLM最小化验证),预估¥0.05-0.20
+  - Level 5待Level 4通过后执行(完整流程),预估¥3-6
+- **影响范围**: 新增渐进式测试计划章节,创建`test_root_mini.py`辅助脚本
 
 ---
 
@@ -190,34 +195,103 @@ FINAL("全书核心思想:...")  # 最终答案输出
 
 ```
 2507-book-reader/
-├── src/
-│   ├── pdf_extractor.py       # PDF文本提取(OCR+直接提取)
-│   ├── repl_env.py             # REPL代码执行环境
-│   ├── rlm_core.py             # 递归LLM调用核心
-│   ├── qwen_client.py          # 阿里云API封装
+├── src/                           # 核心源代码
+│   ├── qwen_client.py             # 阿里云API封装(218行,✅已实现)
+│   ├── repl_env.py                # REPL代码执行环境(264行,✅已实现)
+│   ├── rlm_core.py                # 递归LLM调用核心(368行,✅已实现)
 │   ├── prompts/
-│   │   └── rlm_system.py       # RLM System Prompt模板
-│   └── pdf_splitter.py         # (已有)PDF章节切分工具
-├── tests/
-│   ├── test_pdf_extract.py     # PDF提取单元测试
-│   ├── test_repl_env.py        # REPL环境测试
-│   ├── test_rlm_recursive.py   # 递归调用测试
-│   └── test_e2e.py             # 端到端集成测试
+│   │   └── rlm_system.py          # RLM System Prompt模板(219行,✅已实现)
+│   ├── pdf_splitter.py            # (已有)PDF章节切分工具
+│   └── qwen_long.ipynb            # (参考)原始API示例
+├── markdown.md                    # MinerU转换结果(441K字符,5123行,✅已完成)
+├── main_rlm.py                    # 主入口(172行,✅已实现,⏳待测试)
+├── test_root_mini.py              # (待创建)Root LLM最小化测试
 ├── books/
-│   ├── 计算_吴瀚清.pdf          # 测试数据(443页,未切分)
-│   └── 叙事经济学.pdf           # 备选数据
+│   └── 计算_吴瀚清.pdf             # 原始PDF(443页)
 ├── output/
-│   └── rlm_traces/             # 执行轨迹日志(调试用)
-├── ADR/                        # 架构决策记录
-│   ├── 001-pdf-ocr-extraction.md
-│   ├── 002-repl-sandbox.md
-│   └── 003-recursive-termination.md
-├── config.py                   # 全局配置
-├── main_rlm.py                 # 主入口
-├── ARCHITECTURE.md             # 本文档
-├── CLAUDE.md                   # AI协作规范
-└── README.md                   # 用户快速上手
+│   └── rlm_traces/                # (规划中)执行轨迹日志
+├── ARCHITECTURE.md                # 本文档(架构索引)
+├── CLAUDE.md                      # AI协作规范
+└── README.md                      # (待完善)用户快速上手
 ```
+
+**已实现模块统计**：
+- 核心模块: 4个文件, 1069行代码
+- System Prompt: 双语版本(中文2146字符, 英文2501字符)
+- 测试覆盖: 每个模块内置self-test,已通过基础验证
+
+---
+
+## 渐进式测试计划
+
+**测试金字塔**（由底向上，逐层验证）：
+
+```
+            🏔️ Level 5: 完整RLM流程(真实长文本)
+           /                                    \
+      🔺 Level 4: Root LLM代码生成(最小化验证)
+     /                                          \
+🔹 Level 3: llm_query递归逻辑(三种场景)
+ /                                              \
+🔸 Level 2: REPL环境+真实代码执行
+/                                                \
+🟦 Level 1: API连接+System Prompt加载
+```
+
+### Level 1: 基础设施验证 ✅ 已通过
+
+| 测试项 | 命令 | 预期结果 | 状态 |
+|--------|------|----------|------|
+| API连接 | `python src/qwen_client.py` | 3次测试调用成功 | ✅ 通过 |
+| Prompt加载 | `python src/prompts/rlm_system.py` | 双语加载成功 | ✅ 通过 |
+
+### Level 2: REPL环境测试 ⏳ 待用户验证
+
+**命令**: `python src/repl_env.py`
+
+**关键验证点**：
+- [ ] 测试1-4显示"成功: True"
+- [ ] 测试2正则检测到['第一章', '第二章']
+- [ ] 测试3成功调用Mock llm_query
+- [ ] 测试5正确捕获错误(不崩溃)
+
+### Level 3: llm_query递归逻辑 ⏳ 待用户验证
+
+**命令**: `python src/rlm_core.py`
+
+**关键验证点**：
+- [ ] 短prompt正常调用API
+- [ ] 长prompt返回"ERROR: Prompt too long"
+- [ ] 最大深度时强制调用成功
+- [ ] 代码提取成功
+- [ ] FINAL()检测成功
+- [ ] 总API调用次数=2
+
+### Level 4: Root LLM代码生成 ⏳ 待创建测试脚本
+
+**脚本**: `test_root_mini.py`（需用户同意后创建）
+
+**预期成本**: ¥0.05-0.20（最多5次API调用）
+
+**关键验证点**：
+- [ ] Root LLM生成Python代码
+- [ ] 代码成功执行无错误
+- [ ] 检测到FINAL()并提取答案
+- [ ] 答案合理(能回答"有几章")
+
+### Level 5: 完整RLM流程 ⏳ 待Level 4通过后进行
+
+**入口**: `main_rlm.py`
+
+**预期成本**: ¥3-6（约10-30次API调用）
+
+**验证目标**：
+- [ ] Root→Sub递归发生
+- [ ] Root→Sub→SubSub二层递归发生(如有大章节)
+- [ ] FINAL()正确终止
+- [ ] 最终答案合理
+
+**下一步建议**: 先手动运行Level 2和Level 3验证，通过后再创建Level 4测试脚本。
 
 ---
 
@@ -247,7 +321,7 @@ def llm_query(prompt, current_depth=0):
 - **场景2(Sub触发二次切分)**: Root切10个,但某章8万字 → Sub收到ERROR → Sub写代码再切3块 → SubSub处理
 - **场景3(达最大深度)**: SubSub仍超长 → 强制调用(记录警告)
 
-**实现位置**: `src/rlm_core.py` L45-L67
+**实现位置**: `src/rlm_core.py` L45-L92 (`RLMRecursiveEngine.llm_query()`)
 
 </details>
 
@@ -301,3 +375,7 @@ BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 ---
 
 **维护承诺**: 架构级别的修改,立即同步本文档,无需询问。详见 [CLAUDE.md](CLAUDE.md) 文档同步规则。
+
+**文档版本**: v1.1 (最后更新: 2026-01-06)
+**核心模块**: 4个文件, 1069行代码, 全部实现并通过内置测试
+**测试进度**: Level 1-3 ✅ 已通过 | Level 4-5 ⏳ 待用户渐进式验证

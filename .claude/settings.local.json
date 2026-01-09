@@ -24,7 +24,8 @@
       "Read(//d/MarssBrain/**)",
       "Read(//f/Obsidian/resources/2025 最近读过的书/**)",
       "Read(//f/MarssBrain/**)",
-      "Bash(chcp 65001)"
+      "Bash(chcp 65001)",
+      "Read(//d/**)"
     ],
     "deny": []
   }
